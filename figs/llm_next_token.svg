@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340" font-family="Arial, Helvetica, sans-serif">
+  <text x="20" y="28" font-size="17" fill="#475569">1. The model sees the tokens so far (the context):</text>
+  <rect x="20" y="40" width="660" height="46" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="70" font-size="19" fill="#1e293b">The ozone concentration is</text>
+  <rect x="252" y="44" width="130" height="32" rx="6" fill="#ffedd5" stroke="#f97316" stroke-dasharray="4,3"/>
+  <text x="317" y="66" font-size="16" fill="#7c2d12" text-anchor="middle">[ next token ]</text>
+
+  <text x="20" y="116" font-size="17" fill="#475569">2. It outputs a probability distribution over the next token:</text>
+
+  <g font-size="15">
+    <text x="20" y="143" fill="#1e293b">85</text>
+    <rect x="150" y="126" width="134" height="28" rx="4" fill="#f97316"/>
+    <text x="294" y="145" fill="#7c2d12">0.42</text>
+    <text x="352" y="145" fill="#ea580c">&#8592; sampled</text>
+
+    <text x="20" y="181" fill="#1e293b">high</text>
+    <rect x="150" y="164" width="90" height="28" rx="4" fill="#bfdbfe"/>
+    <text x="248" y="183" fill="#1e3a8a">0.28</text>
+
+    <text x="20" y="219" fill="#1e293b">low</text>
+    <rect x="150" y="202" width="51" height="28" rx="4" fill="#bfdbfe"/>
+    <text x="209" y="221" fill="#1e3a8a">0.16</text>
+
+    <text x="20" y="257" fill="#1e293b">extremely</text>
+    <rect x="150" y="240" width="45" height="28" rx="4" fill="#bfdbfe"/>
+    <text x="203" y="259" fill="#1e3a8a">0.14</text>
+  </g>
+
+  <text x="20" y="298" font-size="17" fill="#475569">3. Sample one token, append it, and repeat.</text>
+  <text x="20" y="324" font-size="14" fill="#64748b">Fluent, but at every step it is guessing, so a plausible guess is not a true one.</text>
+</svg>

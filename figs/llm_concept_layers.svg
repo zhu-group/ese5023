@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340" font-family="Arial, Helvetica, sans-serif">
+  <text x="20" y="26" font-size="17" fill="#475569" font-weight="bold">The concepts in layers (from the bottom up)</text>
+
+  <rect x="20" y="40" width="660" height="56" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="36" y="76" font-size="16" font-weight="bold" fill="#b45309">Reuse</text>
+  <line x1="150" y1="52" x2="150" y2="84" stroke="#fcd34d" stroke-width="1"/>
+  <text x="168" y="76" font-size="16" fill="#713f12">skill &#183; workflow &#183; plugin</text>
+
+  <rect x="20" y="108" width="660" height="56" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="36" y="144" font-size="16" font-weight="bold" fill="#6d28d9">Execution</text>
+  <line x1="150" y1="120" x2="150" y2="152" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="168" y="144" font-size="16" fill="#4c1d95">harness &#183; agent</text>
+
+  <rect x="20" y="176" width="660" height="56" rx="8" fill="#f0f9ff" stroke="#0ea5e9"/>
+  <text x="36" y="212" font-size="16" font-weight="bold" fill="#0369a1">Interface</text>
+  <line x1="150" y1="188" x2="150" y2="220" stroke="#bae6fd" stroke-width="1"/>
+  <text x="168" y="212" font-size="16" fill="#0c4a6e">prompt &#183; context &#183; tool</text>
+
+  <rect x="20" y="244" width="660" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="36" y="280" font-size="16" font-weight="bold" fill="#1d4ed8">Model</text>
+  <line x1="150" y1="256" x2="150" y2="288" stroke="#93c5fd" stroke-width="1"/>
+  <text x="168" y="280" font-size="16" fill="#1e3a8a">LLM</text>
+
+  <text x="20" y="326" font-size="14" fill="#94a3b8">Prepared for this course; each concept is introduced in this section.</text>
+</svg>

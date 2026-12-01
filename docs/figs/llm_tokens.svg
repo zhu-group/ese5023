@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 240" width="700" height="240" font-family="Arial, Helvetica, sans-serif">
+  <text x="20" y="28" font-size="17" fill="#475569">Input text:</text>
+  <rect x="20" y="40" width="660" height="48" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="71" font-size="20" fill="#1e293b">The ozone concentration is 85 ppb</text>
+
+  <line x1="350" y1="94" x2="350" y2="116" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="343,115 350,125 357,115" fill="#94a3b8"/>
+
+  <text x="20" y="142" font-size="17" fill="#475569">Tokens (what the model actually reads):</text>
+
+  <g font-size="16" text-anchor="middle">
+    <rect x="20" y="154" width="80" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="60" y="179" fill="#1e3a8a">The</text>
+    <rect x="108" y="154" width="90" height="40" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="153" y="179" fill="#14532d">ozone</text>
+    <rect x="206" y="154" width="120" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="266" y="179" fill="#713f12">concentration</text>
+    <rect x="334" y="154" width="60" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="364" y="179" fill="#1e3a8a">is</text>
+    <rect x="402" y="154" width="60" height="40" rx="6" fill="#fce7f3" stroke="#ec4899"/>
+    <text x="432" y="179" fill="#831843">85</text>
+    <rect x="470" y="154" width="70" height="40" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
+    <text x="505" y="179" fill="#312e81">ppb</text>
+  </g>
+
+  <text x="20" y="224" font-size="14" fill="#64748b">Roughly sub-word units; cost and the context length are both counted in tokens.</text>
+</svg>

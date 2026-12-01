@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Lab 13 AI for coding (I)</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/readable.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+.tocify-subheader {
+  display: inline;
+}
+.tocify-subheader .tocify-item {
+  font-size: 0.95em;
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Computing and Programming for Environmental Research</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="Syllabus.html">
+    <span class="fa fa-bell-o"></span>
+     
+    Syllabus
+  </a>
+</li>
+<li>
+  <a href="Schedule.html">
+    <span class="fa fa-calendar"></span>
+     
+    Schedule
+  </a>
+</li>
+<li>
+  <a href="Resource.html">
+    <span class="fa fa-wrench"></span>
+     
+    Resource
+  </a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-laptop"></span>
+     
+    Assignments
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="Assignment_01.html">Assignment 01</a>
+    </li>
+    <li>
+      <a href="Assignment_02.html">Assignment 02</a>
+    </li>
+    <li>
+      <a href="Assignment_03.html">Assignment 03</a>
+    </li>
+    <li>
+      <a href="Assignment_04.html">Assignment 04</a>
+    </li>
+    <li>
+      <a href="Assignment_05.html">Assignment 05</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Lab 13 AI for coding (I)</h1>
+
+</div>
+
+
+<hr />
+<div id="set-up-deepseek-harness-and-your-api-key"
+class="section level1">
+<h1>1. Set up DeepSeek Harness and your API key</h1>
+<p>In this exercise you will install DeepSeek Harness (DSH), connect it
+to a DeepSeek model with your own API key, and send your first message.
+We use an API key instead of logging in with an account, because it
+makes it easy to switch models later and works the same way across
+tools. Everything in the rest of this lab depends on this step, so make
+sure following steps work before you move on.</p>
+<p><strong>1.1</strong> Download and install <a
+href="https://www.deepseek.com/harness/">DeepSeek Harness</a>, then
+launch it.</p>
+<p><strong>1.2</strong> Create an account on the <a
+href="https://platform.deepseek.com/">DeepSeek Platform</a> and top up
+10 RMB.</p>
+<p><strong>1.3</strong> Create an API key at <a
+href="https://platform.deepseek.com/api_keys">platform.deepseek.com/api_keys</a>
+and copy it.</p>
+<p><strong>Treat the key like a password, do not commit it to Git, do
+not share it, and do not put it in a screenshot you send to
+anyone.</strong></p>
+<p><strong>1.4</strong> In DeepSeek Harness, open
+<strong>Settings</strong>, add your API key under the model or account
+settings, and select any chat model from the list. Model names change
+between versions, so just pick the default or the first chat model.</p>
+<p><strong>1.5</strong> Choose where the agent works. Create a new
+folder <code>AI4coding</code>. Set the working directory to the folder.
+Before you do anything else, select the option to <strong>modify only
+within the workspace</strong>, so the agent can only edit files inside
+that folder and cannot touch anything outside it.</p>
+<p><strong>1.6</strong> Ask DSH to create a Git repository in this
+folder, so you can commit your work in the following exercises.</p>
+<p><strong>1.7</strong> Open a new session and ask it: <em>What is
+<code>xarray</code>?</em> Confirm you get a reply. Then find where token
+usage is shown and note roughly how many tokens your exchange used.</p>
+<hr />
+</div>
+<div id="first-task-read-and-plot-a-csv" class="section level1">
+<h1>2. First task: read and plot a CSV</h1>
+<p>] Now that DeepSeek Harness is set up, use it for your first real
+task: read <a
+href="https://zhu-group.github.io/ese5023/download/ozone_data.csv"><code>ozone_data.csv</code></a>
+and plot the <code>Ozone</code> column. The point is not just to get a
+plot, but to practice three things: describe the task clearly, point DSH
+to your file, and check its work.</p>
+<p><strong>2.1</strong> Put <code>ozone_data.csv</code> in the working
+directory you chose in <code>1.5</code>.</p>
+<p><strong>2.2</strong> Open a new session and describe the task to DSH
+in your own words. Your description should state the goal (read
+<code>ozone_data.csv</code> and plot the <code>Ozone</code> column
+against its index), the output (save the figure as
+<code>ozone_plot.png</code>), and the details (a title and axis labels).
+A clear description works much better than a vague one.</p>
+<p><strong>2.3</strong> Point DSH to the file with
+<code>@ozone_data.csv</code>, so it knows which file to use.</p>
+<p><strong>2.4</strong> Watch what DSH does. It reads the file, writes
+code, runs it, and if something fails, reads the error and tries again.
+Write down one thing it did that you did not ask for.</p>
+<p><strong>2.5</strong> Open <code>ozone_plot.png</code> and check the
+plot looks right, comparing with the ozone plots you made in <a
+href="https://zhu-group.github.io/ese5023/Section_08.html#Exercise_1">Section
+08</a>.</p>
+<p><strong>2.6</strong> Now check the numbers. Ask DSH to print
+<code>ozone_data.shape</code> and
+<code>ozone_data['Ozone'].head()</code>, and verify.</p>
+<hr />
+</div>
+<div id="add-a-second-series-and-review-the-change"
+class="section level1">
+<h1>3. Add a second series and review the change</h1>
+<p>In question 2 you made DSH plot <code>Ozone</code>. Now you will ask
+it to change that script, and for the first time you will review what it
+changed before you accept it. Reviewing changes is how you stay in
+control of AI-written code.</p>
+<p><strong>3.1</strong> Continue in the same session, ask DSH to add
+<code>Temperature</code> to the plot as a second line on the right
+y-axis, with its own axis label and a matching color. Describe what you
+want in your own words.</p>
+<p><strong>3.2</strong> Before you accept anything, review the change.
+Open the updated script and <strong>compare it with what you had
+before</strong>. What did it change, and did it change anything you did
+not ask for?</p>
+<p><strong>3.3</strong> Run it and verify. Both <code>Ozone</code> (left
+axis, in ppb) and <code>Temperature</code> (right axis, in F) appear,
+with sensible ranges (roughly <code>0</code> to <code>200</code> for
+<code>Ozone</code>, <code>50</code> to <code>100</code> for
+<code>Temperature</code>).</p>
+<p><strong>3.4</strong> If anything is wrong, tell DSH what to fix and
+review the change again.</p>
+<hr />
+</div>
+<div id="netcdf-xarray-and-area-weighting" class="section level1">
+<h1>4. <code>NetCDF</code>, <code>xarray</code>, and area weighting</h1>
+<p>You will read <code>sst.mnmean.nc</code> used in <a
+href="https://zhu-group.github.io/ese5023/Lab_08.html">Lab 08</a> and
+compute the correct global monthly mean sea surface temperature. Make
+sure <code>sst.mnmean.nc</code> is still in your working directory; if
+you deleted it, download it again. This task has a classic trap that the
+obvious way to average a global map is wrong, and AI code often gets it
+wrong while looking perfectly fine.</p>
+<p><strong>4.1</strong> Turn on <strong>plan mode</strong> first. Type
+<code>/plan</code> in the input box (or <code>/plan</code> followed by
+your goal, which enters plan mode with that instruction). DSH will then
+explore and write out a plan for your approval. Read the plan and check
+whether it mentions area weighting (something like <em>weights
+proportional to the cosine of latitude</em>). If it does not, ask DSH to
+revise before you approve the plan.</p>
+<p><strong>4.2</strong> Approve the plan and let DSH carry it out. Read
+<code>sst.mnmean.nc</code> with <code>xarray</code>, and compute and
+plot the correct global monthly mean sea surface temperature (SST) from
+<code>1854-01</code> to <code>2022-10</code>, using area weights
+proportional to the cosine of latitude.</p>
+<p><strong>4.3</strong> Compare your figure with
+<code>corrected_SST.png</code> from <a
+href="https://zhu-group.github.io/ese5023/Lab_08.html">Lab 08</a>. They
+should match.</p>
+<p><strong>4.4</strong> Ask DSH to also compute the unweighted global
+mean and compare. The unweighted mean over-weights the cold poles, so
+the weighted curve should be higher.</p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = false;
+    options.smoothScroll = false;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

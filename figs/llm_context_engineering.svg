@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <text x="20" y="26" font-size="17" fill="#475569" font-weight="bold">What goes into the context window</text>
+  <rect x="30" y="42" width="440" height="228" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="46" y="64" font-size="14" fill="#64748b" font-weight="bold">context window</text>
+  <rect x="50" y="76" width="270" height="30" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="62" y="96" font-size="15" fill="#1e3a8a">system prompt (role and rules)</text>
+  <rect x="50" y="114" width="270" height="30" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="62" y="134" font-size="15" fill="#1e3a8a">user prompt (the task)</text>
+  <rect x="50" y="152" width="270" height="30" rx="5" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="62" y="172" font-size="15" fill="#14532d">attached files</text>
+  <rect x="50" y="190" width="270" height="30" rx="5" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="62" y="210" font-size="15" fill="#713f12">conversation history</text>
+  <rect x="50" y="228" width="270" height="30" rx="5" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="62" y="248" font-size="15" fill="#4c1d95">tool results</text>
+  <line x1="500" y1="150" x2="472" y2="150" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="508" y="136" font-size="15" fill="#ea580c">choose carefully</text>
+  <text x="508" y="158" font-size="15" fill="#ea580c">what goes in</text>
+  <text x="508" y="180" font-size="15" fill="#ea580c">and what stays out</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210" width="700" height="210" font-family="Arial, Helvetica, sans-serif">
+  <text x="20" y="26" font-size="17" fill="#475569">Only the tokens inside the context window are visible to the model:</text>
+
+  <text x="180" y="56" font-size="15" fill="#1d4ed8">context window (finite)</text>
+  <rect x="174" y="66" width="244" height="58" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+
+  <g font-size="15" text-anchor="middle">
+    <rect x="20" y="78" width="34" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="37" y="101" fill="#94a3b8">&#8230;</text>
+    <rect x="60" y="78" width="34" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="77" y="101" fill="#94a3b8">&#8230;</text>
+    <rect x="100" y="78" width="34" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="117" y="101" fill="#94a3b8">&#8230;</text>
+    <rect x="140" y="78" width="34" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="157" y="101" fill="#94a3b8">&#8230;</text>
+
+    <rect x="180" y="78" width="34" height="36" rx="5" fill="#dbeafe" stroke="#3b82f6"/><text x="197" y="101" fill="#1e3a8a">tok</text>
+    <rect x="220" y="78" width="34" height="36" rx="5" fill="#dbeafe" stroke="#3b82f6"/><text x="237" y="101" fill="#1e3a8a">tok</text>
+    <rect x="260" y="78" width="34" height="36" rx="5" fill="#dbeafe" stroke="#3b82f6"/><text x="277" y="101" fill="#1e3a8a">tok</text>
+    <rect x="300" y="78" width="34" height="36" rx="5" fill="#dbeafe" stroke="#3b82f6"/><text x="317" y="101" fill="#1e3a8a">tok</text>
+    <rect x="340" y="78" width="34" height="36" rx="5" fill="#dbeafe" stroke="#3b82f6"/><text x="357" y="101" fill="#1e3a8a">tok</text>
+    <rect x="380" y="78" width="34" height="36" rx="5" fill="#dbeafe" stroke="#3b82f6"/><text x="397" y="101" fill="#1e3a8a">tok</text>
+
+    <rect x="420" y="78" width="34" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="437" y="101" fill="#94a3b8">&#8230;</text>
+    <rect x="460" y="78" width="34" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="477" y="101" fill="#94a3b8">&#8230;</text>
+    <rect x="500" y="78" width="34" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="517" y="101" fill="#94a3b8">&#8230;</text>
+    <rect x="540" y="78" width="34" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="557" y="101" fill="#94a3b8">&#8230;</text>
+  </g>
+
+  <text x="20" y="146" font-size="14" fill="#94a3b8">dropped</text>
+  <text x="540" y="146" font-size="14" fill="#94a3b8">dropped</text>
+
+  <text x="20" y="184" font-size="15" fill="#64748b">What does not fit is dropped or compressed, which is why we manage context deliberately (Section 14).</text>
+</svg>

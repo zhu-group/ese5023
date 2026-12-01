@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <text x="20" y="26" font-size="17" fill="#475569" font-weight="bold">A skill is a reusable how-to card, loaded when needed</text>
+  <rect x="30" y="50" width="180" height="125" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="42" y="76" font-size="16" fill="#b45309" font-weight="bold">skill</text>
+  <text x="42" y="100" font-size="15" fill="#713f12">use cartopy</text>
+  <text x="42" y="122" font-size="15" fill="#713f12">use cmocean</text>
+  <text x="42" y="144" font-size="15" fill="#713f12">label units</text>
+  <line x1="212" y1="112" x2="252" y2="112" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="254" y="62" width="195" height="100" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="351" y="96" font-size="16" fill="#1d4ed8" text-anchor="middle" font-weight="bold">agent</text>
+  <text x="351" y="118" font-size="15" fill="#1e3a8a" text-anchor="middle">loads the skill</text>
+  <text x="351" y="138" font-size="15" fill="#1e3a8a" text-anchor="middle">when needed</text>
+  <line x1="451" y1="112" x2="492" y2="112" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="494" y="82" width="38" height="38" rx="5" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="513" y="106" font-size="14" fill="#14532d" text-anchor="middle">fig</text>
+  <rect x="534" y="82" width="38" height="38" rx="5" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="553" y="106" font-size="14" fill="#14532d" text-anchor="middle">fig</text>
+  <rect x="574" y="82" width="38" height="38" rx="5" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="593" y="106" font-size="14" fill="#14532d" text-anchor="middle">fig</text>
+  <text x="553" y="140" font-size="14" fill="#64748b" text-anchor="middle">consistent figures</text>
+</svg>

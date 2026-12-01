@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <text x="20" y="26" font-size="17" fill="#475569" font-weight="bold">A workflow splits one job and fans it out</text>
+  <rect x="270" y="44" width="160" height="44" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="350" y="72" font-size="16" fill="#1d4ed8" text-anchor="middle" font-weight="bold">one task</text>
+  <line x1="350" y1="88" x2="155" y2="116" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="350" y1="88" x2="350" y2="116" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="350" y1="88" x2="545" y2="116" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="80" y="118" width="150" height="44" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="155" y="146" font-size="15" fill="#6d28d9" text-anchor="middle">subagent 1</text>
+  <rect x="275" y="118" width="150" height="44" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="350" y="146" font-size="15" fill="#6d28d9" text-anchor="middle">subagent 2</text>
+  <rect x="470" y="118" width="150" height="44" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="545" y="146" font-size="15" fill="#6d28d9" text-anchor="middle">subagent 3</text>
+  <line x1="155" y1="162" x2="320" y2="200" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="350" y1="162" x2="350" y2="200" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="545" y1="162" x2="380" y2="200" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="270" y="202" width="160" height="44" rx="8" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="350" y="230" font-size="15" fill="#15803d" text-anchor="middle">collected results</text>
+</svg>

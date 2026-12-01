@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="Arial, Helvetica, sans-serif">
+  <text x="20" y="26" font-size="17" fill="#475569">Temperature controls the shape of the sampling distribution:</text>
+
+  <text x="30" y="52" font-size="16" fill="#1e293b" font-weight="bold">Low temperature &#8594; deterministic</text>
+  <text x="370" y="52" font-size="16" fill="#1e293b" font-weight="bold">High temperature &#8594; varied</text>
+
+  <g font-size="14" text-anchor="middle">
+    <rect x="30" y="197" width="40" height="3" fill="#3b82f6"/>
+    <text x="50" y="216" fill="#64748b">A</text>
+    <rect x="80" y="196" width="40" height="4" fill="#3b82f6"/>
+    <text x="100" y="216" fill="#64748b">B</text>
+    <rect x="130" y="74" width="40" height="126" fill="#f97316"/>
+    <text x="150" y="66" fill="#7c2d12">0.90</text>
+    <text x="150" y="216" fill="#64748b">C</text>
+    <rect x="180" y="196" width="40" height="4" fill="#3b82f6"/>
+    <text x="200" y="216" fill="#64748b">D</text>
+    <rect x="230" y="197" width="40" height="3" fill="#3b82f6"/>
+    <text x="250" y="216" fill="#64748b">E</text>
+  </g>
+
+  <g font-size="14" text-anchor="middle">
+    <rect x="370" y="175" width="40" height="25" fill="#3b82f6"/>
+    <text x="390" y="167" fill="#1e3a8a">0.18</text>
+    <text x="390" y="216" fill="#64748b">A</text>
+    <rect x="420" y="169" width="40" height="31" fill="#3b82f6"/>
+    <text x="440" y="161" fill="#1e3a8a">0.22</text>
+    <text x="440" y="216" fill="#64748b">B</text>
+    <rect x="470" y="172" width="40" height="28" fill="#3b82f6"/>
+    <text x="490" y="164" fill="#1e3a8a">0.20</text>
+    <text x="490" y="216" fill="#64748b">C</text>
+    <rect x="520" y="173" width="40" height="27" fill="#3b82f6"/>
+    <text x="540" y="165" fill="#1e3a8a">0.19</text>
+    <text x="540" y="216" fill="#64748b">D</text>
+    <rect x="570" y="171" width="40" height="29" fill="#3b82f6"/>
+    <text x="590" y="163" fill="#1e3a8a">0.21</text>
+    <text x="590" y="216" fill="#64748b">E</text>
+  </g>
+
+  <line x1="20" y1="200" x2="660" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+
+  <text x="20" y="244" font-size="15" fill="#64748b">Higher temperature flattens the distribution: more random, more creative, more prone to nonsense.</text>
+</svg>

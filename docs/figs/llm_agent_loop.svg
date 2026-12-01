@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 290" width="700" height="290" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="28" font-size="17" fill="#475569" font-weight="bold">The agent loop: think &#8594; act &#8594; observe, until the goal is reached</text>
+
+  <rect x="285" y="46" width="130" height="44" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="350" y="74" font-size="16" fill="#1d4ed8" text-anchor="middle" font-weight="bold">Think</text>
+
+  <rect x="475" y="188" width="175" height="44" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="562" y="216" font-size="16" fill="#6d28d9" text-anchor="middle">Act (call a tool)</text>
+
+  <rect x="45" y="188" width="195" height="44" rx="8" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="142" y="216" font-size="16" fill="#15803d" text-anchor="middle">Observe (read result)</text>
+
+  <circle cx="350" cy="145" r="37" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="350" y="151" font-size="16" fill="#b45309" text-anchor="middle" font-weight="bold">LLM</text>
+
+  <line x1="355" y1="92" x2="500" y2="186" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="473" y1="210" x2="244" y2="210" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="210" y1="186" x2="312" y2="92" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" font-family="Arial, Helvetica, sans-serif">
+  <text x="20" y="28" font-size="17" fill="#475569" font-weight="bold">From rules to autonomous agents: why AI for coding happened now</text>
+
+  <line x1="40" y1="120" x2="660" y2="120" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="652,116 664,120 652,124" fill="#94a3b8"/>
+
+  <circle cx="80" cy="120" r="6" fill="#3b82f6"/>
+  <circle cx="195" cy="120" r="6" fill="#3b82f6"/>
+  <circle cx="330" cy="120" r="6" fill="#3b82f6"/>
+  <circle cx="465" cy="120" r="6" fill="#3b82f6"/>
+  <circle cx="600" cy="120" r="6" fill="#3b82f6"/>
+
+  <g text-anchor="middle">
+    <text x="80" y="82" font-size="16" font-weight="bold" fill="#1e293b">1950s&#8211;2000s</text>
+    <text x="80" y="104" font-size="14" fill="#64748b">Rules</text>
+    <text x="195" y="82" font-size="16" font-weight="bold" fill="#1e293b">2010s</text>
+    <text x="195" y="104" font-size="14" fill="#64748b">Pre-training</text>
+    <text x="330" y="82" font-size="16" font-weight="bold" fill="#1e293b">2020&#8211;22</text>
+    <text x="330" y="104" font-size="14" fill="#64748b">Scale + align</text>
+    <text x="465" y="82" font-size="16" font-weight="bold" fill="#1e293b">2023&#8211;24</text>
+    <text x="465" y="104" font-size="14" fill="#64748b">Agents</text>
+    <text x="600" y="82" font-size="16" font-weight="bold" fill="#1e293b">2025&#8211;</text>
+    <text x="600" y="104" font-size="14" fill="#64748b">Open + reasoning</text>
+  </g>
+
+  <g font-size="14">
+    <circle cx="52" cy="150" r="4" fill="#2563eb"/>
+    <text x="66" y="155" fill="#2563eb" font-weight="bold">scale</text>
+    <text x="120" y="155" fill="#64748b">: bigger models are smarter (2020)</text>
+
+    <circle cx="52" cy="176" r="4" fill="#16a34a"/>
+    <text x="66" y="181" fill="#16a34a" font-weight="bold">alignment</text>
+    <text x="120" y="181" fill="#64748b">: models follow instructions (2022)</text>
+
+    <circle cx="52" cy="202" r="4" fill="#ea580c"/>
+    <text x="66" y="207" fill="#ea580c" font-weight="bold">engineering</text>
+    <text x="120" y="207" fill="#64748b">: models act on files, in the terminal, in a loop (2023&#8211;24)</text>
+  </g>
+
+  <text x="20" y="236" font-size="14" fill="#94a3b8">Timeline prepared for this course; milestones from the papers cited below.</text>
+</svg>

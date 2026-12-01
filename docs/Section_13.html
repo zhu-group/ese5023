@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Section 13 AI for coding: LLMs and core concepts</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/readable.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+.tocify-subheader {
+  display: inline;
+}
+.tocify-subheader .tocify-item {
+  font-size: 0.95em;
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Computing and Programming for Environmental Research</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="Syllabus.html">
+    <span class="fa fa-bell-o"></span>
+     
+    Syllabus
+  </a>
+</li>
+<li>
+  <a href="Schedule.html">
+    <span class="fa fa-calendar"></span>
+     
+    Schedule
+  </a>
+</li>
+<li>
+  <a href="Resource.html">
+    <span class="fa fa-wrench"></span>
+     
+    Resource
+  </a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-laptop"></span>
+     
+    Assignments
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="Assignment_01.html">Assignment 01</a>
+    </li>
+    <li>
+      <a href="Assignment_02.html">Assignment 02</a>
+    </li>
+    <li>
+      <a href="Assignment_03.html">Assignment 03</a>
+    </li>
+    <li>
+      <a href="Assignment_04.html">Assignment 04</a>
+    </li>
+    <li>
+      <a href="Assignment_05.html">Assignment 05</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Section 13 AI for coding: LLMs and core
+concepts</h1>
+
+</div>
+
+
+<blockquote>
+<p>“Program testing can be used to show the presence of bugs, but never
+to show their absence.” — Edsger W. Dijkstra</p>
+</blockquote>
+<hr />
+<div id="prerequisites" class="section level1">
+<h1>Prerequisites</h1>
+<ul>
+<li><p>Install <a href="https://www.deepseek.com/harness/">DeepSeek
+Harness</a></p></li>
+<li><p>Create an account via <a
+href="https://platform.deepseek.com/">DeepSeek Platform</a></p></li>
+</ul>
+<hr />
+</div>
+<div id="why-ai-for-coding" class="section level1">
+<h1>Why AI for coding?</h1>
+<div id="a-motivating-example" class="section level2">
+<h2>A motivating example</h2>
+<p>Say you want to read a NetCDF file (one month of ERA5 temperature,
+for example) and draw a filled map with <code>xarray</code> and
+<code>cartopy</code>. The hard part is usually not the science. It is
+remembering the exact <code>xarray</code>/<code>cartopy</code>
+functions, getting the projection right, and fixing a dimension-order
+mistake. With an AI coding assistant, you can describe what you want in
+one sentence and get a first working draft in seconds. AI does not do
+the thinking for you. It takes away the busywork, including looking
+things up, remembering syntax, writing the first draft, so you can spend
+your time on the science, and on checking the results. <strong>AI can
+write, but you must verify.</strong></p>
+<hr />
+</div>
+</div>
+<div id="how-large-language-models-work" class="section level1">
+<h1>How large language models work</h1>
+<p>An LLM is a neural network trained on a huge amount of text and code
+to <strong>predict the next token</strong>. Almost everything else
+follows from that one fact: it is a <strong>probabilistic text
+generator</strong>. It is not a database, and it is not a reasoning
+engine that is guaranteed to be correct.</p>
+<div id="tokens" class="section level2">
+<h2>Tokens</h2>
+<p>The model does not read characters or words. It reads
+<strong>tokens</strong>, which are short chunks of text. In English, a
+common word like “ozone” is one token; a longer word like
+“concentration” may split into two. In Chinese, a token is usually one
+or two characters. Cost and the context window are both counted in
+tokens, which is why tokens matter in practice.</p>
+<p><img src="figs/llm_tokens.svg" alt="drawing" width="700"/></p>
+<p><a href="https://jalammar.github.io/illustrated-gpt2/">Figure
+source</a>, adapted from Jay Alammar, <em>The Illustrated GPT-2</em>
+(redrawn).</p>
+</div>
+<div id="the-context-window" class="section level2">
+<h2>The context window</h2>
+<p>The model can only “see” a fixed number of tokens at once. That limit
+is its <strong>context window</strong>. Everything you give it, like the
+instruction, the files, the conversation history, has to fit inside the
+window. Whatever does not fit is dropped or compressed. This one limit
+is the reason <strong>context engineering</strong> exists.</p>
+<p><img src="figs/llm_context_window.svg" alt="drawing" width="700"/></p>
+<p><a href="https://jalammar.github.io/illustrated-gpt2/">Figure
+source</a>, adapted from Jay Alammar, <em>The Illustrated GPT-2</em>
+(redrawn).</p>
+</div>
+<div id="next-token-prediction" class="section level2">
+<h2>Next-token prediction</h2>
+<p>Generating text is a loop: given the tokens it has seen so far, the
+model assigns a probability to each possible next token, picks one,
+appends it, and starts again. Two things follow:</p>
+<ul>
+<li>the model is very <strong>fluent</strong>, because it has seen an
+enormous amount of text and code;</li>
+<li>it can be <strong>fluently wrong</strong>, because at each step it
+is only guessing, and a plausible guess is not necessarily a true
+one.</li>
+</ul>
+<p><img src="figs/llm_next_token.svg" alt="drawing" width="700"/></p>
+<p><a href="https://jalammar.github.io/illustrated-gpt2/">Figure
+source</a>, adapted from Jay Alammar, <em>The Illustrated GPT-2</em>
+(redrawn).</p>
+</div>
+<div id="generation-parameters" class="section level2">
+<h2>Generation parameters</h2>
+<p>That picking step is why the same prompt can give
+<strong>different</strong> answers each time.
+<strong>Temperature</strong> controls how random the picking is. A low
+temperature concentrates the probability on the most likely tokens, so
+the output is stable and “safe”. A high temperature spreads the
+probability out, so the output is more varied, more creative, and more
+likely to drift into nonsense.</p>
+<p><img src="figs/llm_temperature.svg" alt="drawing" width="700"/></p>
+<p><a href="https://jalammar.github.io/illustrated-gpt2/">Figure
+source</a>, adapted from Jay Alammar, <em>The Illustrated GPT-2</em>
+(redrawn).</p>
+</div>
+<div id="base-models-vs.-instruct-models" class="section level2">
+<h2>Base models vs. instruct models</h2>
+<p>A <strong>base model</strong> only knows how to keep writing whatever
+text it is given; it is not trying to be helpful. An
+<strong>instruct/chat model</strong> has been fine-tuned (with a method
+like <a
+href="https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback">Reinforcement
+learning from human feedback (RLHF)</a>) to follow instructions. The
+assistants and coding agents you use are instruct/chat models, and many
+of them add a reasoning (chain-of-thought) step on top.</p>
+</div>
+<div id="knowledge-cutoff-and-hallucination" class="section level2">
+<h2>Knowledge cutoff and hallucination</h2>
+<p>A model’s knowledge stops at the cutoff date of its training data.
+Past that point, it will sometimes <strong>hallucinate</strong>: it
+confidently invents functions, parameters, or facts that do not exist.
+This is not a bug; it is a direct result of next-token prediction. The
+model is trying to write a <strong>plausible</strong> continuation, not
+a true one. That is why the rule of this module is
+<strong>verify</strong>.</p>
+<p>Under the hood, an LLM is just a function: you pass text in and get
+text back.</p>
+<hr />
+</div>
+</div>
+<div id="a-brief-history" class="section level1">
+<h1>A brief history</h1>
+<p>Here we want to answer one question: <strong>why did AI for coding
+become useful and cheap only in the last few years?</strong> The answer
+is a series of jumps in what these systems can do, driven by four
+turning points.</p>
+<p><img src="figs/llm_history_timeline.svg" alt="drawing" width="700"/></p>
+<div id="before-deep-learning-1950s2000s" class="section level2">
+<h2>Before deep learning (1950s–2000s)</h2>
+<p>Everything was rules written by hand. Symbolic AI and expert systems
+stored knowledge as explicit rules. In the editor, “AI” meant rule-based
+autocompletion (e.g., <a
+href="https://code.visualstudio.com/docs/editing/intellisense">IntelliSense</a>),
+syntax checking, and code templates. It was pattern matching, not
+understanding. This is the era of the IntelliSense you still use
+today.</p>
+</div>
+<div id="neural-networks-and-pre-training-2010s" class="section level2">
+<h2>Neural networks and pre-training (2010s)</h2>
+<p>Statistical language models gave way to neural networks. In 2017, the
+paper <em>Attention Is All You Need</em> introduced the
+<strong>Transformer</strong>, which made it practical to train models on
+long pieces of text (this is where the <em>context window</em> from the
+last section comes from). In 2018, <a
+href="https://en.wikipedia.org/wiki/Generative_pre-trained_transformer">Generative
+pre-trained transformer (GPT)</a> and <a
+href="https://en.wikipedia.org/wiki/BERT_(language_model)">Bidirectional
+Encoder Representations from Transformers (BERT)</a> established the
+<em>pre-train, then fine-tune</em> recipe that most models still
+follow.</p>
+</div>
+<div
+id="turning-point-1-and-2-large-models-and-code-generation-20202022"
+class="section level2">
+<h2>Turning point 1 and 2: Large models and code generation
+(2020–2022)</h2>
+<p>In 2020, <strong>GPT-3</strong> showed what are now called
+<em>scaling laws</em>: the more parameters and data, the more capable
+the model. The loss keeps dropping as compute grows, with no plateau in
+sight.</p>
+<p><img src="figs/llm_scaling_laws.svg" alt="drawing" width="700"/></p>
+<p><a href="https://arxiv.org/abs/2001.08361">Figure source</a>, adapted
+from Kaplan et al., <em>Scaling Laws for Neural Language Models</em>
+(2020).</p>
+<p>In 2021, <strong>OpenAI Codex</strong> powered <strong>GitHub
+Copilot</strong>, the first mainstream AI pair programmer. But Copilot
+could only complete code; it could not change your project. In late
+2022, <strong>ChatGPT</strong> showed the second turning point,
+<em>alignment</em>: a model tuned to follow instructions, not just to
+keep writing text.</p>
+</div>
+<div id="turning-point-3-from-autocomplete-to-agents-20232024"
+class="section level2">
+<h2>Turning point 3: From autocomplete to agents (2023–2024)</h2>
+<p><strong>GPT-4</strong> (2023) made multi-step reasoning practical.
+Early agent experiments (AutoGPT, BabyAGI) showed how much an agent can
+do on its own, and how easily it can go off the rails. The field then
+matured on the engineering side: <strong>Cursor</strong> put agents
+inside the editor, <strong>SWE-bench</strong> became a serious
+benchmark, and in 2024 <strong>Claude Code</strong> shipped a coding
+agent that runs in the terminal. Anthropic also proposed <strong><a
+href="https://en.wikipedia.org/wiki/Model_Context_Protocol">Model
+Context Protocol (MCP)</a></strong> as a way to connect agents to
+outside tools. This is when coding AI crossed from completing to doing,
+like reading files, editing, running tests, and fixing bugs.</p>
+</div>
+<div id="turning-point-4-open-weights-and-reasoning-models-2025present"
+class="section level2">
+<h2>Turning point 4: Open weights and reasoning models
+(2025–present)</h2>
+<p>Open-weight models such as <strong>DeepSeek R1/V3</strong> closed
+much of the quality gap and cut the cost dramatically. They are now
+cheap enough that you can bring your own API key, as we will in the
+labs. <strong>Reasoning models</strong> (which write out a chain of
+thought before answering) got better at hard tasks. And the ecosystem
+around agent harnesses (skills, plugins, and workflows) became the
+normal way to customize these tools. Today’s tools sit in this last
+stage.</p>
+<p>To sum up, scale made models smart, alignment made them follow
+instructions, engineering let them act, and open weights made it
+cheap.</p>
+<hr />
+</div>
+</div>
+<div id="core-concepts" class="section level1">
+<h1>Core concepts</h1>
+<div id="the-mental-model" class="section level2">
+<h2>The mental model</h2>
+<p>Here is the whole vocabulary in one picture, from the bottom up:</p>
+<p><img src="figs/llm_concept_layers.svg" alt="drawing" width="700"/></p>
+<p>A way to remember:</p>
+<ul>
+<li>LLM is the brain<br />
+</li>
+<li>harness is the body and workshop<br />
+</li>
+<li>agent is the worker<br />
+</li>
+<li>tools are its hands<br />
+</li>
+<li>skill is a how-to manual<br />
+</li>
+<li>workflow is an assembly line<br />
+</li>
+<li>plugin is extra equipment</li>
+</ul>
+<p>Three pairs people often mix up:</p>
+<ul>
+<li>agent ≠ harness: the agent is the one doing the work; the harness is
+the program that hosts it.</li>
+<li>skill ≠ plugin: a skill is mostly knowledge and instructions; a
+plugin is mostly new features.</li>
+<li>workflow ≠ agent: a workflow is a fixed set of steps; an agent
+figures out its own steps.</li>
+</ul>
+</div>
+<div id="llm" class="section level2">
+<h2>LLM</h2>
+<p>The model itself, described above. In practice the choice that
+matters is which model: a stronger reasoning model, or a faster and
+cheaper one. <strong>It is a trade-off between quality, speed, and
+cost</strong>.</p>
+<p>The major providers are OpenAI (GPT), Anthropic (Claude), Google
+(Gemini), and DeepSeek. There are also open-weight models you can run
+yourself, such as Llama (Meta) and Qwen (Alibaba). Model names change
+often, so you do not need to memorize them. Just know the two kinds:
+<strong>reasoning models</strong>, which are stronger on hard problems
+but slower and pricier, and <strong>chat models</strong>, which are fast
+and cheap.</p>
+<p>Most models you will use are <strong>cloud models</strong>, which you
+call through an Application Programming Interface (API), as you will set
+up in <a href="https://zhu-group.github.io/ese5023/Lab_13.html">Lab
+13</a>. They are strong but cost money and send your data to the
+provider. You can also run <strong>local models</strong> on your own
+computer, for example with <a href="https://ollama.com/">Ollama</a>.
+Local models are free and keep your data private, but they are slower
+and weaker than cloud models.</p>
+</div>
+<div id="prompt" class="section level2">
+<h2>Prompt</h2>
+<p>Everything you say to the model: a <strong>system prompt</strong>
+(the role and rules) plus the <strong>user prompt</strong> (the task),
+plus any files or examples you attach. In coding, a good prompt is a
+clear spec. For example, “write a function that reads a CSV of station
+observations, returns a <code>pandas.DataFrame</code>, and handles
+missing values” works much better than “process the data”.</p>
+</div>
+<div id="context-engineering" class="section level2">
+<h2>Context (engineering)</h2>
+<p>Everything the model can see right now: relevant code, error
+messages, documentation, and the conversation so far. Choosing carefully
+what goes into that window and what stays out is <strong>context
+engineering</strong>. Feeding the model 500 irrelevant lines is noise,
+not help.</p>
+<p><img src="figs/llm_context_engineering.svg" alt="drawing" width="700"/></p>
+<p><em>Prepared for this course.</em></p>
+</div>
+<div id="tool" class="section level2">
+<h2>Tool</h2>
+<p>A single thing the agent can do, like read a file, edit a file, run a
+shell command, search the web, and so on. Tools are what turn a chatbot
+into something that can do things. For example, to “fix code and check
+it”, an agent needs at least two tools: “read file” and “run test”.</p>
+</div>
+<div id="agent" class="section level2">
+<h2>Agent</h2>
+<p>An agent is an LLM wrapped in a loop: <em>think → act (call a tool) →
+observe (read the result) → think again</em>, until the goal is reached.
+You give the goal (like, “make this script run and pass the test”); the
+agent reads, edits, runs, reads the error, and tries again. A main agent
+can also hand off parts of the work to subagents.</p>
+<p><img src="figs/llm_agent_loop.svg" alt="drawing" width="700"/></p>
+<p><a
+href="https://www.anthropic.com/engineering/building-effective-agents">Figure
+source</a>, adapted from Anthropic, <em>Building Effective Agents</em>
+(2024, redrawn).</p>
+</div>
+<div id="harness" class="section level2">
+<h2>Harness</h2>
+<p>The harness is the program that gives the agent its hands and its
+environment. It manages the session, connects the tools, enforces
+permissions and a sandbox, loads skills/plugins/workflows, and keeps
+track of models and credentials. It is the shell that lets the model act
+safely inside your environment. DeepSeek Harness, Claude Code, Codex,
+and Cursor are all harnesses.</p>
+<p><img src="figs/llm_harness.svg" alt="drawing" width="700"/></p>
+<p><em>Prepared for this course.</em></p>
+</div>
+<div id="skill" class="section level2">
+<h2>Skill</h2>
+<p>A skill is a reusable how-to with a short set of instructions that
+teaches the agent to do one kind of task well, loaded only when needed.
+For example, a “geoscience plotting style” skill could say “use
+<code>cartopy</code>, pick the projection this way, use
+<code>cmocean</code> colormaps, label the units”, so every figure comes
+out consistent.</p>
+<p><img src="figs/llm_skill.svg" alt="drawing" width="700"/></p>
+<p><em>Prepared for this course.</em></p>
+</div>
+<div id="workflow" class="section level2">
+<h2>Workflow</h2>
+<p>A workflow is a fixed and multi-step process. It is a script that
+splits a big job into ordered steps and hands them to many subagents in
+parallel or in a pipeline. Use it for batch work that is well defined
+and repeatable. For example, “audit these 50 scripts for bugs and
+summarize”. It is predictable and easy to re-run.</p>
+<p><img src="figs/llm_workflow.svg" alt="drawing" width="700"/></p>
+<p><a
+href="https://www.anthropic.com/engineering/building-effective-agents">Figure
+source</a>, adapted from Anthropic, <em>Building Effective Agents</em>
+(2024, redrawn).</p>
+</div>
+<div id="plugin" class="section level2">
+<h2>Plugin</h2>
+<p>A plugin is a software package that extends the harness. It can add
+new tools, new parts of the interface, or connections to other services,
+and it may bundle skills and workflows too. In DeepSeek Harness, plugins
+are installed as packages (aka, “bundles”) through the plugin
+manager.</p>
+<hr />
+</div>
+</div>
+<div id="the-tool-landscape" class="section level1">
+<h1>The tool landscape</h1>
+<div id="three-kinds-of-tools" class="section level2">
+<h2>Three kinds of tools</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kind</th>
+<th>Examples</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chat assistant</td>
+<td>ChatGPT, Claude, DeepSeek web</td>
+<td>Answer questions, draft snippets, explain errors</td>
+</tr>
+<tr class="even">
+<td>IDE autocomplete</td>
+<td>GitHub Copilot, editor built-ins</td>
+<td>Suggest code as you type</td>
+</tr>
+<tr class="odd">
+<td>Agent harness</td>
+<td>DeepSeek Harness, Claude Code, Cursor, Codex, Gemini CLI</td>
+<td>Run the edit→test→fix loop on its own; Customizable with
+skills/plugins/workflows</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="how-to-choose" class="section level2">
+<h2>How to choose</h2>
+<ul>
+<li>The more verifiable and well-specified the task, the more you can
+hand it to an autonomous agent.</li>
+<li>The more exploratory or one-off the task, the more a chat assistant
+fits.</li>
+<li>Whatever the tool, it runs, it has tests, and you understand
+it.</li>
+</ul>
+<hr />
+</div>
+</div>
+<div id="in-class-exercises" class="section level1">
+<h1>In-class exercises</h1>
+<div id="exercise-1" class="section level2">
+<h2>Exercise #1</h2>
+<p>Which is a better instruction to give a coding assistant, and
+why?</p>
+<ul>
+<li><ol style="list-style-type: lower-alpha">
+<li>“Fix my data analysis.”</li>
+</ol></li>
+<li><ol start="2" style="list-style-type: lower-alpha">
+<li>“Read <code>station.csv</code> with pandas, drop rows where
+<code>Ozone</code> is <code>NaN</code>, and plot a daily-mean time
+series saved as <code>ozone_timeseries.png</code>.”</li>
+</ol></li>
+</ul>
+</div>
+<div id="exercise-2" class="section level2">
+<h2>Exercise #2</h2>
+<p>For each item, name the concept it matches: LLM, prompt, context,
+tool, agent, harness, skill, workflow, and plugin.</p>
+<ul>
+<li>The shell that lets the model read files and run commands
+safely.</li>
+<li>A reusable “how-to” that forces every figure to use
+<code>cartopy</code> and <code>cmocean</code>.</li>
+<li>A script that audits <code>50</code> scripts by fanning out to many
+subagents.</li>
+<li>A package that adds a new “connect to Zotero” capability.</li>
+<li>The loop: think → act → observe → think again.</li>
+</ul>
+</div>
+<div id="exercise-3" class="section level2">
+<h2>Exercise #3</h2>
+<p>Using any chat assistant you have access to, ask it to write a
+<code>Python</code> function that reads a <code>CSV</code> and computes
+the mean of a numeric column, ignoring missing values. Then:</p>
+<ul>
+<li>identify which parts of your request were <em>prompt</em> and which
+were <em>context</em>;</li>
+<li>find one thing you would have to <em>verify</em> before trusting the
+result.</li>
+</ul>
+<hr />
+</div>
+</div>
+<div id="further-reading" class="section level1">
+<h1>Further reading</h1>
+<div id="foundations" class="section level2">
+<h2>Foundations</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You
+Need</a> (Vaswani et al., 2017)</li>
+<li><a href="https://arxiv.org/abs/2005.14165">Language Models are
+Few-Shot Learners (GPT-3)</a> (Brown et al., 2020)</li>
+<li><a href="https://arxiv.org/abs/2107.03374">Evaluating Large Language
+Models Trained on Code (Codex)</a> (Chen et al., 2021)</li>
+<li><a href="https://arxiv.org/abs/2310.06770">SWE-bench: Can Language
+Models Resolve Real-World GitHub Issues?</a> (Jimenez et al., 2023)</li>
+</ul>
+</div>
+<div id="practical-guides" class="section level2">
+<h2>Practical guides</h2>
+<ul>
+<li><a
+href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The
+Bitter Lesson</a> (Rich Sutton)</li>
+<li><a
+href="https://magazine.sebastianraschka.com/p/understanding-large-language-models">Understanding
+Large Language Models</a> (Sebastian Raschka)</li>
+<li><a href="https://simonwillison.net/">Simon Willison’s Weblog (LLM
+tools &amp; techniques)</a></li>
+<li><a href="https://modelcontextprotocol.io/">Model Context
+Protocol</a></li>
+<li><a href="https://api-docs.deepseek.com/">DeepSeek API
+documentation</a></li>
+</ul>
+<hr />
+<p><em>The notes were prepared for the ESE5023 AI-for-coding module and
+adapt ideas from the resources above.</em></p>
+</div>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = false;
+    options.smoothScroll = false;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
