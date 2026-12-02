@@ -256,8 +256,8 @@ For each item, name the concept it matches: LLM, prompt, context, tool, agent, h
 
 Using any chat assistant you have access to, ask it to write a `Python` function that reads a `CSV` and computes the mean of a numeric column, ignoring missing values. Then:
 
-- identify which parts of your request were *prompt* and which were *context*;
-- find one thing you would have to *verify* before trusting the result.
+- Identify which parts of your request were *prompt* and which were *context*;
+- Find one thing you would have to *verify* before trusting the result.
 
 ***
 
@@ -280,4 +280,4 @@ Using any chat assistant you have access to, ask it to write a `Python` function
 
 ***
 
-*The notes were prepared for the ESE5023 AI-for-coding module and adapt ideas from the resources above. The notes were made with DeepSeek Harness*
+*The notes were prepared for the ESE5023 AI-for-coding module and adapt ideas from the resources above. The notes were made with DeepSeek Harness.*

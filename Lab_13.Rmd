@@ -33,20 +33,18 @@ In this exercise you will install DeepSeek Harness (DSH), connect it to a DeepSe
 ***
 
 # 2. First task: read and plot a CSV
-]
+
 Now that DeepSeek Harness is set up, use it for your first real task: read [`ozone_data.csv`](https://zhu-group.github.io/ese5023/download/ozone_data.csv) and plot the `Ozone` column. The point is not just to get a plot, but to practice three things: describe the task clearly, point DSH to your file, and check its work.
 
 **2.1** Put `ozone_data.csv` in the working directory you chose in `1.5`.
 
-**2.2** Open a new session and describe the task to DSH in your own words. Your description should state the goal (read `ozone_data.csv` and plot the `Ozone` column against its index), the output (save the figure as `ozone_plot.png`), and the details (a title and axis labels). A clear description works much better than a vague one.
+**2.2** Open a new session and describe the task to DSH in your own words. Your description should state the goal (read `ozone_data.csv` and plot the `Ozone` column against its index), the output (save the figure as `ozone_plot.png`), and the details (a title and axis labels). A clear description works much better than a vague one. You can point DSH to the file with `@ozone_data.csv`, so it knows which file to use.
 
-**2.3** Point DSH to the file with `@ozone_data.csv`, so it knows which file to use.
+**2.3** Watch what DSH does. It reads the file, writes code, runs it, and if something fails, reads the error and tries again. Write down one thing it did that you did not ask for.
 
-**2.4** Watch what DSH does. It reads the file, writes code, runs it, and if something fails, reads the error and tries again. Write down one thing it did that you did not ask for.
+**2.4** Open `ozone_plot.png` and check the plot looks right, comparing with the ozone plots you made in [Section 08](https://zhu-group.github.io/ese5023/Section_08.html#Exercise_1).
 
-**2.5** Open `ozone_plot.png` and check the plot looks right, comparing with the ozone plots you made in [Section 08](https://zhu-group.github.io/ese5023/Section_08.html#Exercise_1).
-
-**2.6** Now check the numbers. Ask DSH to print `ozone_data.shape` and `ozone_data['Ozone'].head()`, and verify.
+**2.5** Now check the numbers. Ask DSH to print `ozone_data.shape` and `ozone_data['Ozone'].head()`, and verify.
 
 ***
 

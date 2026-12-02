@@ -418,8 +418,8 @@ usage is shown and note roughly how many tokens your exchange used.</p>
 </div>
 <div id="first-task-read-and-plot-a-csv" class="section level1">
 <h1>2. First task: read and plot a CSV</h1>
-<p>] Now that DeepSeek Harness is set up, use it for your first real
-task: read <a
+<p>Now that DeepSeek Harness is set up, use it for your first real task:
+read <a
 href="https://zhu-group.github.io/ese5023/download/ozone_data.csv"><code>ozone_data.csv</code></a>
 and plot the <code>Ozone</code> column. The point is not just to get a
 plot, but to practice three things: describe the task clearly, point DSH
@@ -431,17 +431,17 @@ in your own words. Your description should state the goal (read
 <code>ozone_data.csv</code> and plot the <code>Ozone</code> column
 against its index), the output (save the figure as
 <code>ozone_plot.png</code>), and the details (a title and axis labels).
-A clear description works much better than a vague one.</p>
-<p><strong>2.3</strong> Point DSH to the file with
-<code>@ozone_data.csv</code>, so it knows which file to use.</p>
-<p><strong>2.4</strong> Watch what DSH does. It reads the file, writes
+A clear description works much better than a vague one. You can point
+DSH to the file with <code>@ozone_data.csv</code>, so it knows which
+file to use.</p>
+<p><strong>2.3</strong> Watch what DSH does. It reads the file, writes
 code, runs it, and if something fails, reads the error and tries again.
 Write down one thing it did that you did not ask for.</p>
-<p><strong>2.5</strong> Open <code>ozone_plot.png</code> and check the
+<p><strong>2.4</strong> Open <code>ozone_plot.png</code> and check the
 plot looks right, comparing with the ozone plots you made in <a
 href="https://zhu-group.github.io/ese5023/Section_08.html#Exercise_1">Section
 08</a>.</p>
-<p><strong>2.6</strong> Now check the numbers. Ask DSH to print
+<p><strong>2.5</strong> Now check the numbers. Ask DSH to print
 <code>ozone_data.shape</code> and
 <code>ozone_data['Ozone'].head()</code>, and verify.</p>
 <hr />
