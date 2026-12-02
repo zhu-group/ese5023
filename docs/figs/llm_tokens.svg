@@ -13,14 +13,16 @@
     <text x="60" y="179" fill="#1e3a8a">The</text>
     <rect x="108" y="154" width="90" height="40" rx="6" fill="#dcfce7" stroke="#22c55e"/>
     <text x="153" y="179" fill="#14532d">ozone</text>
-    <rect x="206" y="154" width="120" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
-    <text x="266" y="179" fill="#713f12">concentration</text>
-    <rect x="334" y="154" width="60" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
-    <text x="364" y="179" fill="#1e3a8a">is</text>
-    <rect x="402" y="154" width="60" height="40" rx="6" fill="#fce7f3" stroke="#ec4899"/>
-    <text x="432" y="179" fill="#831843">85</text>
-    <rect x="470" y="154" width="70" height="40" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
-    <text x="505" y="179" fill="#312e81">ppb</text>
+    <rect x="206" y="154" width="76" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="244" y="179" fill="#713f12">concent</text>
+    <rect x="290" y="154" width="66" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="323" y="179" fill="#713f12">ration</text>
+    <rect x="364" y="154" width="60" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="394" y="179" fill="#1e3a8a">is</text>
+    <rect x="432" y="154" width="60" height="40" rx="6" fill="#fce7f3" stroke="#ec4899"/>
+    <text x="462" y="179" fill="#831843">85</text>
+    <rect x="500" y="154" width="70" height="40" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
+    <text x="535" y="179" fill="#312e81">ppb</text>
   </g>
 
   <text x="20" y="224" font-size="14" fill="#64748b">Roughly sub-word units; cost and the context length are both counted in tokens.</text>

@@ -24,7 +24,7 @@
   </g>
 
   <text x="20" y="146" font-size="14" fill="#94a3b8">dropped</text>
-  <text x="540" y="146" font-size="14" fill="#94a3b8">dropped</text>
+  <text x="540" y="146" font-size="14" fill="#94a3b8">compressed</text>
 
-  <text x="20" y="184" font-size="15" fill="#64748b">What does not fit is dropped or compressed, which is why we manage context deliberately (Section 14).</text>
+  <text x="20" y="184" font-size="15" fill="#64748b">What does not fit is dropped or compressed.</text>
 </svg>

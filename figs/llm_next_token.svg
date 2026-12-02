@@ -2,8 +2,8 @@
   <text x="20" y="28" font-size="17" fill="#475569">1. The model sees the tokens so far (the context):</text>
   <rect x="20" y="40" width="660" height="46" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
   <text x="34" y="70" font-size="19" fill="#1e293b">The ozone concentration is</text>
-  <rect x="252" y="44" width="130" height="32" rx="6" fill="#ffedd5" stroke="#f97316" stroke-dasharray="4,3"/>
-  <text x="317" y="66" font-size="16" fill="#7c2d12" text-anchor="middle">[ next token ]</text>
+  <rect x="285" y="44" width="130" height="32" rx="6" fill="#ffedd5" stroke="#f97316" stroke-dasharray="4,3"/>
+  <text x="350" y="66" font-size="16" fill="#7c2d12" text-anchor="middle">[ next token ]</text>
 
   <text x="20" y="116" font-size="17" fill="#475569">2. It outputs a probability distribution over the next token:</text>
 

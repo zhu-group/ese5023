@@ -25,16 +25,13 @@
 
   <g font-size="14">
     <circle cx="52" cy="150" r="4" fill="#2563eb"/>
-    <text x="66" y="155" fill="#2563eb" font-weight="bold">scale</text>
-    <text x="120" y="155" fill="#64748b">: bigger models are smarter (2020)</text>
+    <text x="66" y="155" fill="#2563eb" font-weight="bold">scale<tspan fill="#64748b" font-weight="normal">: bigger models are smarter (2020)</tspan></text>
 
     <circle cx="52" cy="176" r="4" fill="#16a34a"/>
-    <text x="66" y="181" fill="#16a34a" font-weight="bold">alignment</text>
-    <text x="120" y="181" fill="#64748b">: models follow instructions (2022)</text>
+    <text x="66" y="181" fill="#16a34a" font-weight="bold">alignment<tspan fill="#64748b" font-weight="normal">: models follow instructions (2022)</tspan></text>
 
     <circle cx="52" cy="202" r="4" fill="#ea580c"/>
-    <text x="66" y="207" fill="#ea580c" font-weight="bold">engineering</text>
-    <text x="120" y="207" fill="#64748b">: models act on files, in the terminal, in a loop (2023&#8211;24)</text>
+    <text x="66" y="207" fill="#ea580c" font-weight="bold">engineering<tspan fill="#64748b" font-weight="normal">: models act on files, in the terminal, in a loop (2023&#8211;24)</tspan></text>
   </g>
 
   <text x="20" y="236" font-size="14" fill="#94a3b8">Timeline prepared for this course; milestones from the papers cited below.</text>

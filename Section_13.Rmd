@@ -24,13 +24,15 @@ output:
 
 ## A motivating example
 
-Say you want to read a NetCDF file (one month of ERA5 temperature, for example) and draw a filled map with `xarray` and `cartopy`. The hard part is usually not the science. It is remembering the exact `xarray`/`cartopy` functions, getting the projection right, and fixing a dimension-order mistake. With an AI coding assistant, you can describe what you want in one sentence and get a first working draft in seconds. AI does not do the thinking for you. It takes away the busywork, including looking things up, remembering syntax, writing the first draft, so you can spend your time on the science, and on checking the results. **AI can write, but you must verify.**
+Say you want to read a NetCDF file and draw a filled map with `xarray` and `cartopy`. The hard part is usually not the science. It is remembering the exact `xarray` and `cartopy` functions, getting the projection right, and fixing a dimension-order mistake. With an AI coding assistant, you can describe what you want in one sentence and get a first working draft in seconds. AI does not do the thinking for you. It takes away the busywork, including looking things up, remembering syntax, writing the first draft, so you can spend your time on the science, and on checking the results.  
+
+**AI can write, but you must verify.**
 
 ***
 
 # How large language models work
 
-An LLM is a neural network trained on a huge amount of text and code to **predict the next token**. Almost everything else follows from that one fact: it is a **probabilistic text generator**. It is not a database, and it is not a reasoning engine that is guaranteed to be correct.
+An Large Language Model (LLM) is a neural network trained on a huge amount of text and code to **predict the next token**. It is a **probabilistic text generator**, not a database, and not a reasoning engine that is guaranteed to be correct.So under the hood, an LLM is just a function: you pass text in and get text back. 
 
 ## Tokens
 
@@ -42,7 +44,7 @@ The model does not read characters or words. It reads **tokens**, which are shor
 
 ## The context window
 
-The model can only "see" a fixed number of tokens at once. That limit is its **context window**. Everything you give it, like the instruction, the files, the conversation history, has to fit inside the window. Whatever does not fit is dropped or compressed. This one limit is the reason **context engineering** exists.
+The model can only see a fixed number of tokens at once. Such a limit is its **context window**. Everything you give it, like the instruction, the files, the conversation history, has to fit inside the window. Whatever does not fit is dropped or compressed. This one limit is the reason **context engineering** exists.
 
 <img src="figs/llm_context_window.svg" alt="drawing" width="700"/>  
 
@@ -50,10 +52,10 @@ The model can only "see" a fixed number of tokens at once. That limit is its **c
 
 ## Next-token prediction
 
-Generating text is a loop: given the tokens it has seen so far, the model assigns a probability to each possible next token, picks one, appends it, and starts again. Two things follow:
+An LLM generates text in a loop. Given the tokens it has seen so far, the model assigns a probability to each possible next token, picks one, appends it, and starts again. This process results in two things:
 
-- the model is very **fluent**, because it has seen an enormous amount of text and code;
-- it can be **fluently wrong**, because at each step it is only guessing, and a plausible guess is not necessarily a true one.
+- The model can be very **fluent**, because it has seen an enormous amount of text and code;
+- But it can be **fluently wrong**, because at each step it is only guessing, and a plausible guess is not necessarily a true one.
 
 <img src="figs/llm_next_token.svg" alt="drawing" width="700"/>  
 
@@ -61,7 +63,7 @@ Generating text is a loop: given the tokens it has seen so far, the model assign
 
 ## Generation parameters
 
-That picking step is why the same prompt can give **different** answers each time. **Temperature** controls how random the picking is. A low temperature concentrates the probability on the most likely tokens, so the output is stable and "safe". A high temperature spreads the probability out, so the output is more varied, more creative, and more likely to drift into nonsense. 
+The sampling or picking step is why the same prompt could end up different answers each time. **Temperature** controls how random the sampling or picking is. A low temperature concentrates the probability on the most likely tokens, so the output is stable and safe. A high temperature spreads the probability out, so the output is more varied, more creative, and more likely to drift into nonsense. 
 
 <img src="figs/llm_temperature.svg" alt="drawing" width="700"/>  
 
@@ -69,49 +71,47 @@ That picking step is why the same prompt can give **different** answers each tim
 
 ## Base models vs. instruct models
 
-A **base model** only knows how to keep writing whatever text it is given; it is not trying to be helpful. An **instruct/chat model** has been fine-tuned (with a method like [Reinforcement learning from human feedback (RLHF)](https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback)) to follow instructions. The assistants and coding agents you use are instruct/chat models, and many of them add a reasoning (chain-of-thought) step on top.
+A **base model** only knows how to keep writing whatever text it is given, which is not very helpful. An **instruct/chat model** has been fine-tuned, with a method like [Reinforcement learning from human feedback (RLHF)](https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback), to follow instructions. The assistants and coding agents you use are instruct/chat models, and many of them add a reasoning (chain-of-thought) step on top.
 
 ## Knowledge cutoff and hallucination
 
-A model's knowledge stops at the cutoff date of its training data. Past that point, it will sometimes **hallucinate**: it confidently invents functions, parameters, or facts that do not exist. This is not a bug; it is a direct result of next-token prediction. The model is trying to write a **plausible** continuation, not a true one. That is why the rule of this module is **verify**.
-
-Under the hood, an LLM is just a function: you pass text in and get text back. 
+A model's knowledge stops at the cutoff date of its training data. Past that point, it will sometimes hallucinate by confidently inventing functions, parameters, or facts that do not exist. This is not a bug; it is a direct result of next-token prediction. The model is trying to write a plausible continuation, not a true one. That is why the rule of this module is **verify**.
 
 ***
 
 # A brief history 
 
-Here we want to answer one question: **why did AI for coding become useful and cheap only in the last few years?** The answer is a series of jumps in what these systems can do, driven by four turning points.
+As you may noticed, AI for coding become useful and cheap only in the last few years. The answer is actually a series of jumps in what these systems can do, driven by four turning points.
 
 <img src="figs/llm_history_timeline.svg" alt="drawing" width="700"/>  
 
 ## Before deep learning (1950s–2000s)
 
-Everything was rules written by hand. Symbolic AI and expert systems stored knowledge as explicit rules. In the editor, "AI" meant rule-based autocompletion (e.g., [IntelliSense](https://code.visualstudio.com/docs/editing/intellisense)), syntax checking, and code templates. It was pattern matching, not understanding. This is the era of the IntelliSense you still use today.
+Everything was rules written by hand. Symbolic AI and expert systems stored knowledge as explicit rules. In the editor, AI meant rule-based autocompletion (e.g., [IntelliSense](https://code.visualstudio.com/docs/editing/intellisense)), syntax checking, and code templates. It was pattern matching, not understanding. This is actually the era of the IntelliSense you still use today.
 
 ## Neural networks and pre-training (2010s)
 
-Statistical language models gave way to neural networks. In 2017, the paper *Attention Is All You Need* introduced the **Transformer**, which made it practical to train models on long pieces of text (this is where the *context window* from the last section comes from). In 2018, [Generative pre-trained transformer (GPT)](https://en.wikipedia.org/wiki/Generative_pre-trained_transformer) and [Bidirectional Encoder Representations from Transformers (BERT)](https://en.wikipedia.org/wiki/BERT_(language_model)) established the *pre-train, then fine-tune* recipe that most models still follow.
+Statistical language models gave way to neural networks. In 2017, the paper *Attention Is All You Need* introduced the **Transformer**, which made it practical to train models on long pieces of text. This is where the *context window* from the last section comes from. In 2018, [Generative pre-trained transformer (GPT)](https://en.wikipedia.org/wiki/Generative_pre-trained_transformer) and [Bidirectional Encoder Representations from Transformers (BERT)](https://en.wikipedia.org/wiki/BERT_(language_model)) established the *pre-train, then fine-tune* recipe that most models still follow.
 
 ## Turning point 1 and 2: Large models and code generation (2020–2022)
 
-In 2020, **GPT-3** showed what are now called *scaling laws*: the more parameters and data, the more capable the model. The loss keeps dropping as compute grows, with no plateau in sight.
+In 2020, **GPT-3** showed what are now called *scaling laws*, which is the more parameters and data, the more capable the model. The loss keeps dropping as compute grows, with no plateau in sight.
 
 <img src="figs/llm_scaling_laws.svg" alt="drawing" width="700"/>  
 
 [Figure source](https://arxiv.org/abs/2001.08361), adapted from Kaplan et al., *Scaling Laws for Neural Language Models* (2020).
 
-In 2021, **OpenAI Codex** powered **GitHub Copilot**, the first mainstream AI pair programmer. But Copilot could only complete code; it could not change your project. In late 2022, **ChatGPT** showed the second turning point, *alignment*: a model tuned to follow instructions, not just to keep writing text.
+In 2021, **OpenAI Codex** powered **GitHub Copilot**, the first mainstream AI pair programmer. But Copilot could only complete code; it could not change your project. In late 2022, **ChatGPT** showed the second turning point, *alignment*, which means a model tuned to follow instructions, not just to keep writing text.
 
 ## Turning point 3: From autocomplete to agents (2023–2024)
 
-**GPT-4** (2023) made multi-step reasoning practical. Early agent experiments (AutoGPT, BabyAGI) showed how much an agent can do on its own, and how easily it can go off the rails. The field then matured on the engineering side: **Cursor** put agents inside the editor, **SWE-bench** became a serious benchmark, and in 2024 **Claude Code** shipped a coding agent that runs in the terminal. Anthropic also proposed **[Model Context Protocol (MCP)](https://en.wikipedia.org/wiki/Model_Context_Protocol)** as a way to connect agents to outside tools. This is when coding AI crossed from completing to doing, like reading files, editing, running tests, and fixing bugs.
+**GPT-4** (2023) made multi-step reasoning practical. Early agent experiments (AutoGPT and BabyAGI) showed how much an agent can do on its own, and how easily it can go off the rails. The field then matured on the engineering side. **Cursor** put agents inside the editor, **SWE-bench** became a serious benchmark, and in 2024 **Claude Code** shipped a coding agent that runs in the terminal. Anthropic also proposed **[Model Context Protocol (MCP)](https://en.wikipedia.org/wiki/Model_Context_Protocol)** as a way to connect agents to outside tools. This is when coding AI crossed from completing to doing, like reading files, editing, running tests, and fixing bugs.
 
 ## Turning point 4: Open weights and reasoning models (2025–present)
 
-Open-weight models such as **DeepSeek R1/V3** closed much of the quality gap and cut the cost dramatically. They are now cheap enough that you can bring your own API key, as we will in the labs. **Reasoning models** (which write out a chain of thought before answering) got better at hard tasks. And the ecosystem around agent harnesses (skills, plugins, and workflows) became the normal way to customize these tools. Today's tools sit in this last stage.
+Open-weight models such as **DeepSeek R1/V3** closed much of the quality gap and cut the cost dramatically. They are now cheap enough that you can bring your own API key. **Reasoning models**, which write out a chain of thought before answering, got better at hard tasks. And the ecosystem around agent harnesses (skills, plugins, and workflows) became the normal way to customize these tools. 
 
-To sum up, scale made models smart, alignment made them follow instructions, engineering let them act, and open weights made it cheap.
+To sum up, scaling made models smart, alignment made them follow instructions, engineering let them act, and open-weights made it cheap.
 
 ***
 
@@ -141,23 +141,35 @@ Three pairs people often mix up:
 
 ## LLM
 
-The model itself, described above. In practice the choice that matters is which model: a stronger reasoning model, or a faster and cheaper one. **It is a trade-off between quality, speed, and cost**.
+In practice, you need to choose a stronger reasoning model, or a faster and cheaper one. **It is a trade-off between quality, speed, and cost**.
 
-The major providers are OpenAI (GPT), Anthropic (Claude), Google (Gemini), and DeepSeek. There are also open-weight models you can run yourself, such as Llama (Meta) and Qwen (Alibaba). Model names change often, so you do not need to memorize them. Just know the two kinds: **reasoning models**, which are stronger on hard problems but slower and pricier, and **chat models**, which are fast and cheap.
+The major providers are OpenAI (GPT), Anthropic (Claude), Google (Gemini), and DeepSeek. There are also open-weight models you can run yourself, such as Llama (Meta) and Qwen (Alibaba). Model names change often, so you do not need to memorize them. Just know the two kinds: 
+
+- **reasoning models**, which are stronger on hard problems but slower and pricier
+- **chat models**, which are fast and cheap
 
 Most models you will use are **cloud models**, which you call through an Application Programming Interface (API), as you will set up in [Lab 13](https://zhu-group.github.io/ese5023/Lab_13.html). They are strong but cost money and send your data to the provider. You can also run **local models** on your own computer, for example with [Ollama](https://ollama.com/). Local models are free and keep your data private, but they are slower and weaker than cloud models.
 
 ## Prompt
 
-Everything you say to the model: a **system prompt** (the role and rules) plus the **user prompt** (the task), plus any files or examples you attach. In coding, a good prompt is a clear spec. For example, "write a function that reads a CSV of station observations, returns a `pandas.DataFrame`, and handles missing values" works much better than "process the data".
+Everything you say to the model can be decoupled as: a **system prompt** (the role and rules), **user prompt** (the task), and any files or examples you attach.
+
+In coding, a good prompt is a clear specification, which usually covers four things:
+
+- **what to do**: the concrete task
+- **the input**: which file or data, and its format
+- **the output**: what to produce, and in what form, like a figure saved as `plot.png` or a returned `pandas.DataFrame`
+- **the details**: libraries, edge cases (e.g., missing values and units), or anything that should stay unchanged
+
+For example, "write a function that reads a `CSV` of station observations, returns a `pandas.DataFrame`, and handles missing values" is a clear spec: it names the input (a `CSV` of station observations), the output (a `pandas.DataFrame`), and the detail (handle missing values). "Process the data" is not a spec.
+
+A clear specification saves time, because the agent spends fewer turns guessing what you want. It is also where verification starts as you cannot check a result if you never said what "correct" means.
 
 ## Context (engineering)
 
-Everything the model can see right now: relevant code, error messages, documentation, and the conversation so far. Choosing carefully what goes into that window and what stays out is **context engineering**. Feeding the model 500 irrelevant lines is noise, not help.
+This means everything the model can see right now, including relevant code, error messages, documentation, and the conversation so far. Choosing carefully what goes into that window and what stays out is **context engineering**. Feeding the model `500` irrelevant lines is noise, not help.
 
 <img src="figs/llm_context_engineering.svg" alt="drawing" width="700"/>  
-
-*Prepared for this course.*
 
 ## Tool
 
@@ -177,15 +189,11 @@ The harness is the program that gives the agent its hands and its environment. I
 
 <img src="figs/llm_harness.svg" alt="drawing" width="700"/>  
 
-*Prepared for this course.*
-
 ## Skill
 
 A skill is a reusable how-to with a short set of instructions that teaches the agent to do one kind of task well, loaded only when needed. For example, a "geoscience plotting style" skill could say "use `cartopy`, pick the projection this way, use `cmocean` colormaps, label the units", so every figure comes out consistent.
 
 <img src="figs/llm_skill.svg" alt="drawing" width="700"/>  
-
-*Prepared for this course.*
 
 ## Workflow
 
@@ -213,9 +221,9 @@ A plugin is a software package that extends the harness. It can add new tools, n
 
 ## How to choose
 
-- The more verifiable and well-specified the task, the more you can hand it to an autonomous agent.
-- The more exploratory or one-off the task, the more a chat assistant fits.
-- Whatever the tool, it runs, it has tests, and you understand it.
+- The more verifiable and well-specified the task, the more you can hand it to an autonomous agent
+- The more exploratory or one-off the task, the more a chat assistant fits
+- Whatever the tool, it runs, it has tests, and you understand it
 
 ***
 

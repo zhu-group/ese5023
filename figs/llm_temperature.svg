@@ -10,7 +10,7 @@
     <rect x="80" y="196" width="40" height="4" fill="#3b82f6"/>
     <text x="100" y="216" fill="#64748b">B</text>
     <rect x="130" y="74" width="40" height="126" fill="#f97316"/>
-    <text x="150" y="66" fill="#7c2d12">0.90</text>
+    <text x="150" y="72" fill="#7c2d12">0.90</text>
     <text x="150" y="216" fill="#64748b">C</text>
     <rect x="180" y="196" width="40" height="4" fill="#3b82f6"/>
     <text x="200" y="216" fill="#64748b">D</text>
