@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 390" width="700" height="390" font-family="Arial, Helvetica, sans-serif">
+  <text x="20" y="26" font-size="17" fill="#475569" font-weight="bold">The concepts, as a factory</text>
+
+  <rect x="20" y="42" width="660" height="320" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="36" y="66" font-size="14" fill="#475569" font-weight="bold">Harness (the factory building)</text>
+
+  <rect x="44" y="88" width="194" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="58" y="116" font-size="16" fill="#1d4ed8" font-weight="bold">LLM</text>
+  <text x="58" y="138" font-size="13" fill="#64748b">(control room)</text>
+
+  <rect x="265" y="88" width="194" height="64" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="279" y="116" font-size="16" fill="#713f12" font-weight="bold">Prompt</text>
+  <text x="279" y="138" font-size="13" fill="#713f12">(work order)</text>
+
+  <rect x="486" y="88" width="194" height="64" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="500" y="116" font-size="16" fill="#6d28d9" font-weight="bold">Agent</text>
+  <text x="500" y="138" font-size="13" fill="#4c1d95">(worker)</text>
+
+  <rect x="44" y="172" width="194" height="64" rx="8" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="58" y="200" font-size="16" fill="#15803d" font-weight="bold">Context</text>
+  <text x="58" y="222" font-size="13" fill="#14532d">(workbench)</text>
+
+  <rect x="265" y="172" width="194" height="64" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="279" y="200" font-size="16" fill="#a16207" font-weight="bold">Skill</text>
+  <text x="279" y="222" font-size="13" fill="#713f12">(SOP manual)</text>
+
+  <rect x="486" y="172" width="194" height="64" rx="8" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="500" y="200" font-size="16" fill="#312e81" font-weight="bold">Tool</text>
+  <text x="500" y="222" font-size="13" fill="#312e81">(machines)</text>
+
+  <rect x="44" y="272" width="610" height="50" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="58" y="302" font-size="15" fill="#334155">Workflow (assembly line)</text>
+
+  <rect x="340" y="256" width="100" height="38" rx="6" fill="#fff7ed" stroke="#f97316"/>
+  <text x="356" y="280" font-size="14" fill="#9a3412" font-weight="bold">Plugin</text>
+
+  <rect x="556" y="272" width="94" height="50" rx="6" fill="#fce7f3" stroke="#ec4899"/>
+  <text x="570" y="296" font-size="14" fill="#831843" font-weight="bold">Verify</text>
+  <text x="570" y="314" font-size="11" fill="#831843">(check)</text>
+</svg>

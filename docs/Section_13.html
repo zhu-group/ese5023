@@ -414,11 +414,12 @@ results.</p>
 </div>
 <div id="how-large-language-models-work" class="section level1">
 <h1>How large language models work</h1>
-<p>An Large Language Model (LLM) is a neural network trained on a huge
-amount of text and code to <strong>predict the next token</strong>. It
-is a <strong>probabilistic text generator</strong>, not a database, and
-not a reasoning engine that is guaranteed to be correct.So under the
-hood, an LLM is just a function: you pass text in and get text back.</p>
+<p>An LLM (Large Language Model) is a neural network (~ 10<sup>12</sup>
+parameters) trained on a huge amount of text and code to <strong>predict
+the next token</strong>. It is a <strong>probabilistic text
+generator</strong>, not a database, and not a reasoning engine that is
+guaranteed to be correct. So under the hood, an LLM is just a function:
+you pass text in and get text back.</p>
 <div id="tokens" class="section level2">
 <h2>Tokens</h2>
 <p>The model does not read characters or words. It reads
@@ -463,7 +464,7 @@ source</a>, adapted from Jay Alammar, <em>The Illustrated GPT-2</em>
 </div>
 <div id="generation-parameters" class="section level2">
 <h2>Generation parameters</h2>
-<p>The sampling or picking step is why the same prompt could end up
+<p>The sampling or picking step is why the same prompt could end up with
 different answers each time. <strong>Temperature</strong> controls how
 random the sampling or picking is. A low temperature concentrates the
 probability on the most likely tokens, so the output is stable and safe.
@@ -490,16 +491,16 @@ of them add a reasoning (chain-of-thought) step on top.</p>
 Past that point, it will sometimes hallucinate by confidently inventing
 functions, parameters, or facts that do not exist. This is not a bug; it
 is a direct result of next-token prediction. The model is trying to
-write a plausible continuation, not a true one. That is why the rule of
-this module is <strong>verify</strong>.</p>
+write a plausible continuation, not a true one. That is why you need to
+<strong>verify</strong> LLM outputs.</p>
 <hr />
 </div>
 </div>
 <div id="a-brief-history" class="section level1">
 <h1>A brief history</h1>
-<p>As you may noticed, AI for coding become useful and cheap only in the
-last few years. The answer is actually a series of jumps in what these
-systems can do, driven by four turning points.</p>
+<p>As you may have noticed, AI for coding became useful and cheap only
+in the last few years. The answer is actually a series of jumps in what
+these systems can do, driven by four turning points.</p>
 <p><img src="figs/llm_history_timeline.svg" alt="drawing" width="700"/></p>
 <div id="before-deep-learning-1950s2000s" class="section level2">
 <h2>Before deep learning (1950s–2000s)</h2>
@@ -508,8 +509,7 @@ stored knowledge as explicit rules. In the editor, AI meant rule-based
 autocompletion (e.g., <a
 href="https://code.visualstudio.com/docs/editing/intellisense">IntelliSense</a>),
 syntax checking, and code templates. It was pattern matching, not
-understanding. This is actually the era of the IntelliSense you still
-use today.</p>
+understanding.</p>
 </div>
 <div id="neural-networks-and-pre-training-2010s" class="section level2">
 <h2>Neural networks and pre-training (2010s)</h2>
@@ -531,9 +531,9 @@ class="section level2">
 <h2>Turning point 1 and 2: Large models and code generation
 (2020–2022)</h2>
 <p>In 2020, <strong>GPT-3</strong> showed what are now called
-<em>scaling laws</em>, which is the more parameters and data, the more
-capable the model. The loss keeps dropping as compute grows, with no
-plateau in sight.</p>
+<em>scaling laws</em>: the more parameters and data, the more capable
+the model. The loss keeps dropping as compute grows, with no plateau in
+sight.</p>
 <p><img src="figs/llm_scaling_laws.svg" alt="drawing" width="700"/></p>
 <p><a href="https://arxiv.org/abs/2001.08361">Figure source</a>, adapted
 from Kaplan et al., <em>Scaling Laws for Neural Language Models</em>
@@ -587,11 +587,15 @@ cheap.</p>
 <ul>
 <li>LLM is the brain<br />
 </li>
-<li>harness is the body and workshop<br />
+<li>prompt is the brief<br />
+</li>
+<li>context is the workbench<br />
+</li>
+<li>tools are its hands<br />
 </li>
 <li>agent is the worker<br />
 </li>
-<li>tools are its hands<br />
+<li>harness is the body and workshop<br />
 </li>
 <li>skill is a how-to manual<br />
 </li>
@@ -650,10 +654,10 @@ values and units), or anything that should stay unchanged</li>
 </ul>
 <p>For example, “write a function that reads a <code>CSV</code> of
 station observations, returns a <code>pandas.DataFrame</code>, and
-handles missing values” is a clear spec: it names the input (a
-<code>CSV</code> of station observations), the output (a
+handles missing values” is a clear specification as it names the input
+(a <code>CSV</code> of station observations), the output (a
 <code>pandas.DataFrame</code>), and the detail (handle missing values).
-“Process the data” is not a spec.</p>
+“Process the data”, on the other hand, is not a clear specification.</p>
 <p>A clear specification saves time, because the agent spends fewer
 turns guessing what you want. It is also where verification starts as
 you cannot check a result if you never said what “correct” means.</p>
@@ -681,6 +685,9 @@ observe (read the result) → think again</em>, until the goal is reached.
 You give the goal (like, “make this script run and pass the test”); the
 agent reads, edits, runs, reads the error, and tries again. A main agent
 can also hand off parts of the work to subagents.</p>
+<p><strong>In short, agent = model + harness</strong>: the model does
+the reasoning, and the harness provides the tools, the environment, and
+the loop.</p>
 <p><img src="figs/llm_agent_loop.svg" alt="drawing" width="700"/></p>
 <p><a
 href="https://www.anthropic.com/engineering/building-effective-agents">Figure
@@ -727,6 +734,7 @@ new tools, new parts of the interface, or connections to other services,
 and it may bundle skills and workflows too. In DeepSeek Harness, plugins
 are installed as packages (aka, “bundles”) through the plugin
 manager.</p>
+<p><img src="figs/llm_plugin.svg" alt="drawing" width="700"/></p>
 <hr />
 </div>
 </div>
@@ -858,7 +866,8 @@ documentation</a></li>
 </ul>
 <hr />
 <p><em>The notes were prepared for the ESE5023 AI-for-coding module and
-adapt ideas from the resources above.</em></p>
+adapt ideas from the resources above. The notes were made with DeepSeek
+Harness</em></p>
 </div>
 </div>
 

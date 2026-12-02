@@ -1,22 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="Arial, Helvetica, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
     </marker>
   </defs>
   <text x="20" y="26" font-size="17" fill="#475569" font-weight="bold">The harness sits between the model and your environment</text>
-  <rect x="40" y="75" width="120" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
-  <text x="100" y="105" font-size="16" fill="#1d4ed8" text-anchor="middle" font-weight="bold">LLM</text>
-  <text x="100" y="125" font-size="14" fill="#64748b" text-anchor="middle">the brain</text>
-  <rect x="250" y="45" width="200" height="140" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
-  <text x="350" y="72" font-size="16" fill="#6d28d9" text-anchor="middle" font-weight="bold">Harness</text>
-  <text x="268" y="98" font-size="15" fill="#4c1d95">tools</text>
-  <text x="268" y="120" font-size="15" fill="#4c1d95">sandbox and permissions</text>
-  <text x="268" y="142" font-size="15" fill="#4c1d95">sessions</text>
-  <text x="268" y="164" font-size="15" fill="#4c1d95">skills and plugins</text>
-  <rect x="530" y="75" width="140" height="64" rx="8" fill="#f0fdf4" stroke="#22c55e"/>
-  <text x="600" y="105" font-size="15" fill="#15803d" text-anchor="middle">your files,</text>
-  <text x="600" y="123" font-size="15" fill="#15803d" text-anchor="middle">terminal, browser</text>
-  <line x1="162" y1="107" x2="248" y2="107" stroke="#94a3b8" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <line x1="452" y1="107" x2="528" y2="107" stroke="#94a3b8" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <rect x="20" y="46" width="450" height="198" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="36" y="72" font-size="15" fill="#475569" font-weight="bold">Agent</text>
+
+  <rect x="40" y="90" width="120" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="100" y="120" font-size="16" fill="#1d4ed8" text-anchor="middle" font-weight="bold">LLM</text>
+  <text x="100" y="140" font-size="14" fill="#64748b" text-anchor="middle">the brain</text>
+
+  <rect x="250" y="66" width="200" height="140" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="350" y="93" font-size="16" fill="#6d28d9" text-anchor="middle" font-weight="bold">Harness</text>
+  <text x="268" y="119" font-size="15" fill="#4c1d95">tools</text>
+  <text x="268" y="141" font-size="15" fill="#4c1d95">sandbox and permissions</text>
+  <text x="268" y="163" font-size="15" fill="#4c1d95">sessions</text>
+  <text x="268" y="185" font-size="15" fill="#4c1d95">skills and plugins</text>
+
+  <rect x="530" y="90" width="140" height="64" rx="8" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="600" y="120" font-size="15" fill="#15803d" text-anchor="middle">your files,</text>
+  <text x="600" y="138" font-size="15" fill="#15803d" text-anchor="middle">terminal, browser</text>
+
+  <line x1="162" y1="122" x2="248" y2="122" stroke="#94a3b8" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="452" y1="122" x2="528" y2="122" stroke="#94a3b8" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
 </svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <text x="20" y="24" font-size="17" fill="#475569" font-weight="bold">A plugin extends the harness</text>
+
+  <rect x="40" y="50" width="230" height="140" rx="10" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="54" y="76" font-size="16" fill="#b45309" font-weight="bold">plugin</text>
+  <text x="54" y="104" font-size="15" fill="#7c2d12">new tools</text>
+  <text x="54" y="126" font-size="15" fill="#7c2d12">new UI parts</text>
+  <text x="54" y="148" font-size="15" fill="#7c2d12">new integrations</text>
+  <text x="54" y="170" font-size="15" fill="#7c2d12">skills and workflows</text>
+
+  <text x="290" y="108" font-size="14" fill="#64748b">plugs in</text>
+  <line x1="278" y1="122" x2="360" y2="122" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="370" y="50" width="290" height="140" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="384" y="76" font-size="16" fill="#6d28d9" font-weight="bold">harness</text>
+  <text x="384" y="104" font-size="15" fill="#4c1d95">now has the plugin&#8217;s</text>
+  <text x="384" y="126" font-size="15" fill="#4c1d95">tools, UI, and integrations</text>
+</svg>

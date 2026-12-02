@@ -32,7 +32,7 @@ Say you want to read a NetCDF file and draw a filled map with `xarray` and `cart
 
 # How large language models work
 
-An Large Language Model (LLM) is a neural network trained on a huge amount of text and code to **predict the next token**. It is a **probabilistic text generator**, not a database, and not a reasoning engine that is guaranteed to be correct.So under the hood, an LLM is just a function: you pass text in and get text back. 
+An LLM (Large Language Model) is a neural network (~ 10^12^ parameters) trained on a huge amount of text and code to **predict the next token**. It is a **probabilistic text generator**, not a database, and not a reasoning engine that is guaranteed to be correct. So under the hood, an LLM is just a function: you pass text in and get text back. 
 
 ## Tokens
 
@@ -63,7 +63,7 @@ An LLM generates text in a loop. Given the tokens it has seen so far, the model 
 
 ## Generation parameters
 
-The sampling or picking step is why the same prompt could end up different answers each time. **Temperature** controls how random the sampling or picking is. A low temperature concentrates the probability on the most likely tokens, so the output is stable and safe. A high temperature spreads the probability out, so the output is more varied, more creative, and more likely to drift into nonsense. 
+The sampling or picking step is why the same prompt could end up with different answers each time. **Temperature** controls how random the sampling or picking is. A low temperature concentrates the probability on the most likely tokens, so the output is stable and safe. A high temperature spreads the probability out, so the output is more varied, more creative, and more likely to drift into nonsense. 
 
 <img src="figs/llm_temperature.svg" alt="drawing" width="700"/>  
 
@@ -75,19 +75,19 @@ A **base model** only knows how to keep writing whatever text it is given, which
 
 ## Knowledge cutoff and hallucination
 
-A model's knowledge stops at the cutoff date of its training data. Past that point, it will sometimes hallucinate by confidently inventing functions, parameters, or facts that do not exist. This is not a bug; it is a direct result of next-token prediction. The model is trying to write a plausible continuation, not a true one. That is why the rule of this module is **verify**.
+A model's knowledge stops at the cutoff date of its training data. Past that point, it will sometimes hallucinate by confidently inventing functions, parameters, or facts that do not exist. This is not a bug; it is a direct result of next-token prediction. The model is trying to write a plausible continuation, not a true one. That is why you need to **verify** LLM outputs.
 
 ***
 
 # A brief history 
 
-As you may noticed, AI for coding become useful and cheap only in the last few years. The answer is actually a series of jumps in what these systems can do, driven by four turning points.
+As you may have noticed, AI for coding became useful and cheap only in the last few years. The answer is actually a series of jumps in what these systems can do, driven by four turning points.
 
 <img src="figs/llm_history_timeline.svg" alt="drawing" width="700"/>  
 
 ## Before deep learning (1950s–2000s)
 
-Everything was rules written by hand. Symbolic AI and expert systems stored knowledge as explicit rules. In the editor, AI meant rule-based autocompletion (e.g., [IntelliSense](https://code.visualstudio.com/docs/editing/intellisense)), syntax checking, and code templates. It was pattern matching, not understanding. This is actually the era of the IntelliSense you still use today.
+Everything was rules written by hand. Symbolic AI and expert systems stored knowledge as explicit rules. In the editor, AI meant rule-based autocompletion (e.g., [IntelliSense](https://code.visualstudio.com/docs/editing/intellisense)), syntax checking, and code templates. It was pattern matching, not understanding. 
 
 ## Neural networks and pre-training (2010s)
 
@@ -95,7 +95,7 @@ Statistical language models gave way to neural networks. In 2017, the paper *Att
 
 ## Turning point 1 and 2: Large models and code generation (2020–2022)
 
-In 2020, **GPT-3** showed what are now called *scaling laws*, which is the more parameters and data, the more capable the model. The loss keeps dropping as compute grows, with no plateau in sight.
+In 2020, **GPT-3** showed what are now called *scaling laws*: the more parameters and data, the more capable the model. The loss keeps dropping as compute grows, with no plateau in sight.
 
 <img src="figs/llm_scaling_laws.svg" alt="drawing" width="700"/>  
 
@@ -126,9 +126,11 @@ Here is the whole vocabulary in one picture, from the bottom up:
 A way to remember:
 
 - LLM is the brain  
-- harness is the body and workshop  
-- agent is the worker  
+- prompt is the brief  
+- context is the workbench  
 - tools are its hands  
+- agent is the worker  
+- harness is the body and workshop  
 - skill is a how-to manual  
 - workflow is an assembly line  
 - plugin is extra equipment  
@@ -161,7 +163,7 @@ In coding, a good prompt is a clear specification, which usually covers four thi
 - **the output**: what to produce, and in what form, like a figure saved as `plot.png` or a returned `pandas.DataFrame`
 - **the details**: libraries, edge cases (e.g., missing values and units), or anything that should stay unchanged
 
-For example, "write a function that reads a `CSV` of station observations, returns a `pandas.DataFrame`, and handles missing values" is a clear spec: it names the input (a `CSV` of station observations), the output (a `pandas.DataFrame`), and the detail (handle missing values). "Process the data" is not a spec.
+For example, "write a function that reads a `CSV` of station observations, returns a `pandas.DataFrame`, and handles missing values" is a clear specification as it names the input (a `CSV` of station observations), the output (a `pandas.DataFrame`), and the detail (handle missing values). "Process the data", on the other hand, is not a clear specification. 
 
 A clear specification saves time, because the agent spends fewer turns guessing what you want. It is also where verification starts as you cannot check a result if you never said what "correct" means.
 
@@ -178,6 +180,8 @@ A single thing the agent can do, like read a file, edit a file, run a shell comm
 ## Agent
 
 An agent is an LLM wrapped in a loop: *think → act (call a tool) → observe (read the result) → think again*, until the goal is reached. You give the goal (like, "make this script run and pass the test"); the agent reads, edits, runs, reads the error, and tries again. A main agent can also hand off parts of the work to subagents.
+
+**In short, agent = model + harness**: the model does the reasoning, and the harness provides the tools, the environment, and the loop.
 
 <img src="figs/llm_agent_loop.svg" alt="drawing" width="700"/>  
 
@@ -205,7 +209,9 @@ A workflow is a fixed and multi-step process. It is a script that splits a big j
 
 ## Plugin
 
-A plugin is a software package that extends the harness. It can add new tools, new parts of the interface, or connections to other services, and it may bundle skills and workflows too. In DeepSeek Harness, plugins are installed as packages (aka, "bundles") through the plugin manager. 
+A plugin is a software package that extends the harness. It can add new tools, new parts of the interface, or connections to other services, and it may bundle skills and workflows too. In DeepSeek Harness, plugins are installed as packages (aka, "bundles") through the plugin manager.
+
+<img src="figs/llm_plugin.svg" alt="drawing" width="700"/>  
 
 ***
 
@@ -274,4 +280,4 @@ Using any chat assistant you have access to, ask it to write a `Python` function
 
 ***
 
-*The notes were prepared for the ESE5023 AI-for-coding module and adapt ideas from the resources above.*
+*The notes were prepared for the ESE5023 AI-for-coding module and adapt ideas from the resources above. The notes were made with DeepSeek Harness*

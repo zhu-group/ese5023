@@ -6,13 +6,13 @@
   </defs>
   <text x="20" y="26" font-size="17" fill="#475569" font-weight="bold">A skill is a reusable how-to card, loaded when needed</text>
   <rect x="30" y="50" width="180" height="125" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
-  <text x="42" y="76" font-size="16" fill="#b45309" font-weight="bold">skill</text>
+  <text x="42" y="76" font-size="16" fill="#b45309" font-weight="bold">Skill</text>
   <text x="42" y="100" font-size="15" fill="#713f12">use cartopy</text>
   <text x="42" y="122" font-size="15" fill="#713f12">use cmocean</text>
   <text x="42" y="144" font-size="15" fill="#713f12">label units</text>
   <line x1="212" y1="112" x2="252" y2="112" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
   <rect x="254" y="62" width="195" height="100" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
-  <text x="351" y="96" font-size="16" fill="#1d4ed8" text-anchor="middle" font-weight="bold">agent</text>
+  <text x="351" y="96" font-size="16" fill="#1d4ed8" text-anchor="middle" font-weight="bold">Agent</text>
   <text x="351" y="118" font-size="15" fill="#1e3a8a" text-anchor="middle">loads the skill</text>
   <text x="351" y="138" font-size="15" fill="#1e3a8a" text-anchor="middle">when needed</text>
   <line x1="451" y1="112" x2="492" y2="112" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
