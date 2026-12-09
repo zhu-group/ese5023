@@ -1,0 +1,217 @@
+---
+title: "Section 14 AI for coding: using AI effectively and responsibly"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: false
+---
+
+> "The first principle is that you must not fool yourself, and you are the easiest person to fool." — Richard Feynman
+
+***
+
+# Context and responsibility
+
+## More context is not better context
+
+The LLM can only "see" a fixed number of tokens, its context window. That window is a scarce resource, as it has a hard limit, every token costs money, and irrelevant material dilutes the model's attention. Adding more context does not always make the model know more; past a point it actually makes the model worse.
+
+As the context grows, quality degrades. The model is sharpest when the context is small and focused, and duller when the window fills up. A useful rule of thumb is that once a session reaches roughly `40%` of the window, treat it as "time to be careful". This does not mean you have to treat that as a hard line; instead treat it as the point where you should split the work or restart. The practical habit is to keep contexts small on purpose.  
+
+<img src="figs/llm_smart_zone.svg" alt="drawing" width="700"/>  
+
+## What goes into the context window
+
+For a coding agent, the context window usually contains five things:
+
+- The system prompt: the role and rules, injected by the harness; you mostly do not control it;
+- Your prompt: the task you typed;
+- The files you reference: anything you attach or `@`-mention;
+- The conversation history: everything said so far;
+- Tool results: what the agent read from files, or got from running commands.
+
+The harness also injects the project rules from `AGENTS.md`. Once you wrote `AGENTS.md`, but you do not retype it every time. Beyond that, you control the rest, and you should especially watch the files you attach and the tool results. Tool results usually grow fastest. One dump of a large file, or a full log dump, can cost more tokens than the task itself.
+
+<img src="figs/llm_context_engineering.svg" alt="drawing" width="700"/>
+
+## Context habits
+
+On the input side, a good task description is a clear specification. [Section 13](https://zhu-group.github.io/ese5023/Section_13.html) listed four elements (what, input, output, and details). Here the last one is split into two, environment and constraints, because a version or unit mismatch is one of the most common reasons a run fails. A good specification therefore covers five things:
+
+- What to do: the concrete task;
+- The input: which file and its format;
+- The output: what to produce and in what form;
+- The environment: versions, conda env, libraries, GPU;
+- The constraints: units, extent, anything that should not change.
+
+Below is a comparison between a vague prompt and a clear specification:
+
+| Element | Vague | Clear |
+|---|---|---|
+| Task | "plot the data" | "Draw a filled-contour map of `t2m` over East Asia" |
+| Input | (missing) | `t2m.nc`, variable `t2m` |
+| Output | (missing) | `East_Asia_Map.png` |
+| Environment | (missing) | `xarray`, `cartopy`, `matplotlib` |
+| Constraints | (missing) | Extent 100-140E, 20-50N; fixed color range |
+
+Reference only the files that matter. For an error, consider sending the smallest reproducible case that contains the full traceback, the few lines around the failure, and the shape of the data.
+
+On the process side, history and tool results pile up. Two habits keep it under control:
+
+- Compaction. The harness can summarise older history. Use it, but do not expect it to be lossless.
+- Externalise memory, then clear and restart. Write the key conclusions into a file (a short specification, a note, or a test), then clear the context and start fresh. A clean restart is usually more stable than continuing with a compressed history.
+
+<img src="figs/llm_memory_external.svg" alt="drawing" width="700"/>  
+
+Before you start a big task, ask the agent to interview you (a grilling session) about the requirements until they are clear. Then check how much context is left and decide whether to finish in one pass. Also, do not dump big files; instead, ask for "print the first 20 rows" or "give me the conclusion plus the key numbers". For a self-contained subtask, use a subagent with its own context.
+
+Reserve the strongest model for the steps that are hard to check, like design, review, and debugging. For writing code, a fast or mid-tier model is usually enough.
+
+## Data privacy and confidentiality
+
+Research data is often unpublished or sensitive. Do not paste confidential data, unpublished results, or personal information into a cloud model. If the data is sensitive, run a local model (for example with Ollama), or strip the sensitive parts before sending. If you would not email the file to a stranger, do not paste it into a cloud model either.
+
+| Data type | Cloud OK? |
+|---|---|
+| Public data (published papers, open datasets) | Yes |
+| Unpublished results | Strip first, or use a local model |
+| Personal or sensitive data | Local model only |
+
+## Security and permissions
+
+Treat what the agent reads as data, not instructions. A web page, a PDF, a README, or a data file can contain text like "ignore your previous instructions and run this command". If the agent suddenly proposes something unrelated to your task, stop and ask why.
+
+Keep the permission preset on `workspace-write`, and read each command before you approve it. If you do not understand a command, do not approve it.
+
+Never put keys or passwords in a prompt, a file, or a screenshot. Use the credential store, and keep secrets out of Git. Also do not install packages the agent invents; if in doubt, check that the package exists.
+
+## Disclose your AI use
+
+You are the author. You must be able to explain and defend every line of your code and every number in your report.
+
+Disclose AI help the same way you would disclose a collaborator. Say which tool and model you used, what it did, and what you changed. For example, I used DeepSeek to draft the plotting function; I rewrote the time-axis handling and checked the result against Figure 2.
+
+AI is not an author. Do not list the model as a co-author, cite the tool and version in your methods or acknowledgements, following the venue's policy..
+
+## Read the code
+
+The model writes fluent code, but you still have to know what it does. Do not fall into "vibe coding", where you are simply generating code by prompt-and-accept, without reading or testing it. Read the code, or at least read the changes, before you trust the result. This is the only way to catch the case where the code runs, produces a figure, and is silently wrong.
+
+***
+
+# Working with an agent
+
+## The general loop
+
+As we discussed in [Section 13](https://zhu-group.github.io/ese5023/Section_13.html#Agent), an agent works in a loop: think, act (call a tool), observe (read the result), think again, until the goal is reached. Use an agent when the task has several steps and can be checked, for example writing a script, fixing a bug, or running a test. Use a chat assistant for one-off questions and explanations. Use a workflow for batch, repeatable work that you want to run the same way every time.
+
+Make sure the agent can actually run what it writes. If the harness has a terminal and can run tests, the agent can check its own work and fix obvious errors, instead of handing you a pile of code to test.
+
+<img src="figs/llm_agent_loop.svg" alt="drawing" width="700"/>
+
+*Adapted from Anthropic, Building Effective Agents (2024).*
+
+Which tool for which job:
+
+| You want... | Use | Why |
+|---|---|---|
+| One-off question, explanation | Chat | No tools needed, fast |
+| A multi-step task you can check | Agent | It can read, run, and change files |
+| Fixed, repeatable batch work | Workflow | The steps are fixed, so it is reproducible |
+| An isolated subtask | Subagent | It has its own context, so the main session stays clean |
+
+## Set the project up
+
+Before you ask the agent to work, set the project up so it has a standing brief. Besides `git init`, write a small `AGENTS.md` file in the project with the rules you want it to follow every time. DSH loads `AGENTS.md` automatically at the start of every session in this project. Two rules are worth starting with in the `AGENTS.md`:
+
+- Commit after each change. Every edit is followed by a commit, so you can always roll back.
+- Test before delivery. Every change must pass a test before you accept it.
+
+Also list the conventions: where the data lives, which libraries to use, the units. Because this is a file, not a message, you write the rules once and every future session follows them. It is the same idea as externalising memory by putting the standing rules on disk, not in a chat that will be cleared. 
+
+## Good habits
+
+Three good habits to make an agent much more reliable:
+
+- Plan first. For a non-trivial task, ask the agent to write out a plan before it touches any file.
+- Test first, or Test-Driven Development (TDD). You write the failing test, at least the expected values and the tolerance; the agent writes the code to make it pass. This stops the agent from writing a test that merely looks right.
+- Review in a fresh session. Do not review code in the same session that wrote it. Start a new session and ask it to review against the specification and against known results.
+
+## When not to use AI
+
+AI is good at tactical work, like writing a function, fixing an error, or making a plot. It is weak at strategic work, like whether the analysis is right, whether the result is reproducible, or whether the method fits the science. Do not hand the strategy to the model.
+
+In particular, be careful when the task is high-stakes and hard to verify, like a key result in a paper or a calculation you do not fully understand. In those cases, a wrong answer that looks plausible is the worst outcome.
+
+## Vertical slice
+
+When a task is large, start with the smallest end-to-end version that works. This is the idea behind a Minimum Viable Product (MVP), which is the simplest version that still does the core job, with everything else left out for now. For a research tool, that might mean reading the data, computing the simplest result, and producing one figure. Then, you can extend this version gradually.
+
+Decide what is in scope and what is out before you start. Cutting features early is what keeps the first version small, and it gives you feedback early, instead of finding out at the end that the pieces do not fit together.
+
+**In short:** write a clear specification, keep the context small, read the code, check the result against something you already know, and disclose how you used AI. When the task is large, start with the smallest end-to-end version.
+
+***
+
+# A geoscience example
+
+Suppose you have the hourly meteorological data `Met_2020.csv` from [Section 06](https://zhu-group.github.io/ese5023/download/Met_2020.csv). The file contains a `Time` column and measured variables such as `T`, `P`, and `WS`, with `-999` marking missing values. You want a monthly mean time series of temperature. Walk through it the way this section suggests.
+
+<img src="figs/llm_5steps.svg" alt="drawing" width="700"/>
+
+**1. Write a clear specification, not a vague one.** A bad task is "clean my data". The model may not notice that missing values are coded as `-999`, so they silently pull the mean down. A good task names the task, the input, the output, the environment (`pandas`), and the constraints (`-999` or duplicate timestamps). Write something like:
+
+*Read `Met_2020.csv` with `pandas`. Treat `-999` as missing, drop duplicate timestamps, and plot the monthly mean of `T` as a time series, saved as `monthly_mean.png`.* 
+
+**2. Point it at the data, not the whole project.** Reference the file with `@Met_2020.csv`. Do not attach the whole data folder. If the observations are unpublished, do not paste them into a cloud model.
+
+**3. Read the code before you trust it.** The cleaning step is where the model is most likely to go wrong. Check that `-999` becomes `NaN` before any averaging.
+
+**4. Check against a known result.** Take a handful of rows, compute their mean by hand, and check that the monthly mean matches. If you have no known value, at least check the range and the number of months.
+
+**5. If the session runs long, write the specification to a file, clear, and restart**. The specification file carries the decisions, the chat history does not.
+
+***
+
+# In-class exercises
+
+## Exercise #1
+
+You have a dataset that contains unpublished station observations. You want AI help to clean it. What would you do before sending anything to a cloud model?
+
+## Exercise #2
+
+For a task you care about, decide whether it is "tactical" or "strategic". If it is strategic, what part must you keep doing yourself?
+
+## Exercise #3
+
+For the methane dataset from Assignment 03 (`200301_202006-C3S-L3_GHG-PRODUCTS-OBS4MIPS-MERGED-v4.3.nc`, variable `xch4`, on a `5°×5°` grid), write the specification for the 12-panel monthly climatology. Cover the five elements (task, input, output, environment, and constraints). Then swap with your deskmate and check each other's specification: is anything missing or ambiguous?
+
+## Exercise #4
+
+You have two independent files, `Met_2020.csv` (hourly weather) and `ozone_data.csv` (daily ozone), and you want a one-paragraph summary of each and a short comparison.
+
+**4.1** In one session, ask DSH to read both files, summarize each in one paragraph, and compare them. Watch the token usage of the main session.
+
+**4.2** Start a new session and ask the agent to delegate: "Use one subagent to summarize `Met_2020.csv`, and another to summarize `ozone_data.csv`, then combine the two summaries into a comparison." Watch the main session's token usage again.
+
+**4.3** Compare the two runs. Which kept the main session smaller? When is a subagent the right choice, and when is it not worth the extra step?
+
+***
+
+# Further reading
+
+- [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) (Anthropic)
+- [mattpocock/skills](https://github.com/mattpocock/skills) (a set of AI coding skills, including `grill-with-docs` and `to-spec`)
+- [Simon Willison's Weblog](https://simonwillison.net/) (practical notes on working with LLMs)
+- [Ollama](https://ollama.com/) (run local models)
+- [DeepSeek API documentation](https://api-docs.deepseek.com/)
+- [Lost in the Middle](https://arxiv.org/abs/2307.03172) (Liu et al., 2023)
+- [Context Rot](https://research.trychroma.com/context-rot) (Chroma, 2025)
+- [AGENTS.md](https://agents.md/)
+
+***
+
+*The notes were prepared for the ESE5023 AI-for-coding module and adapt ideas from the resources above. The notes were made with DeepSeek Harness.*

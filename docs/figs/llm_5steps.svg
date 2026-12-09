@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 150" width="860" height="150" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <text x="10" y="30" font-size="16" fill="#475569" font-weight="bold">Five Steps for a Data Task</text>
+
+  <rect x="10" y="55" width="155" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="87" y="86" font-size="13" fill="#1e3a8a" text-anchor="middle">1. Write spec</text>
+
+  <line x1="165" y1="83" x2="180" y2="83" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="180" y="55" width="155" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="257" y="86" font-size="13" fill="#1e3a8a" text-anchor="middle">2. Attach data</text>
+
+  <line x1="335" y1="83" x2="350" y2="83" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="350" y="55" width="155" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="427" y="86" font-size="13" fill="#1e3a8a" text-anchor="middle">3. Read code</text>
+
+  <line x1="505" y1="83" x2="520" y2="83" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="520" y="55" width="155" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="597" y="86" font-size="13" fill="#1e3a8a" text-anchor="middle">4. Check result</text>
+
+  <line x1="675" y1="83" x2="690" y2="83" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="690" y="55" width="155" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="767" y="86" font-size="13" fill="#1e3a8a" text-anchor="middle">5. Clear and restart</text>
+</svg>

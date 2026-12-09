@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <text x="20" y="26" font-size="17" fill="#475569" font-weight="bold">Two Ways to Handle a Long Session</text>
+
+  <text x="20" y="76" font-size="15" fill="#475569" font-weight="bold">A. Compaction</text>
+  <rect x="200" y="56" width="130" height="46" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="265" y="84" font-size="13" fill="#713f12" text-anchor="middle">Long History</text>
+  <line x1="332" y1="79" x2="368" y2="79" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="370" y="56" width="150" height="46" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="445" y="78" font-size="13" fill="#713f12" text-anchor="middle">Summary</text>
+  <text x="445" y="94" font-size="12" fill="#92400e" text-anchor="middle">(Details Lost)</text>
+  <line x1="522" y1="79" x2="558" y2="79" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="560" y="56" width="110" height="46" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="615" y="84" font-size="13" fill="#713f12" text-anchor="middle">Keep Going</text>
+
+  <text x="20" y="206" font-size="15" fill="#475569" font-weight="bold">B. Clear and Restart</text>
+  <rect x="200" y="186" width="130" height="46" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="265" y="214" font-size="13" fill="#14532d" text-anchor="middle">Long History</text>
+  <line x1="332" y1="209" x2="368" y2="209" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="370" y="186" width="150" height="46" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="445" y="208" font-size="13" fill="#14532d" text-anchor="middle">Spec File</text>
+  <text x="445" y="224" font-size="12" fill="#166534" text-anchor="middle">(On Disk)</text>
+  <line x1="522" y1="209" x2="558" y2="209" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="560" y="186" width="110" height="46" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="615" y="208" font-size="13" fill="#14532d" text-anchor="middle">Clear +</text>
+  <text x="615" y="224" font-size="13" fill="#14532d" text-anchor="middle">Fresh Session</text>
+
+  <text x="20" y="272" font-size="13" fill="#64748b">Prefer B: it keeps the decisions, while A keeps a lossy summary.</text>
+</svg>

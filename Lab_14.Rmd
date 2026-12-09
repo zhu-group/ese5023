@@ -1,0 +1,89 @@
+---
+title: "Lab 14 AI for coding (II)"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: false
+---
+
+***
+
+# 1. A solar elevation angle calculator
+
+The Sun is the main energy source for the Earth's surface, and the solar elevation angle (`α`) is the angle of the Sun above the horizon. It appears throughout environmental and geoscience research, for example in surface solar radiation, photosynthesis and evapotranspiration models, and photochemistry. When the Sun is directly overhead, `α = 90°`; at the horizon, `α = 0°`.
+
+<img src="figs/lab14_solar_angle.svg" alt="drawing" width="600"/>
+
+Here you will compute the solar elevation angle from a latitude, a longitude, and a time. It is a classic small calculation, and a good test of working with AI.
+
+Below are the formulas for reference, and you do not need to derive them.
+
+```
+δ ≈ 23.45° sin[360°/365° (284 + n)]
+H = 15° × (UTC_hour + λ/15 − 12)
+sin α = sin φ sin δ + cos φ cos δ cos H
+```
+
+- `δ` is the solar declination (Cooper's approximation);
+- `n` is the day of year (1 for January 1, 365 for December 31);
+- `H` is the hour angle;
+- `UTC_hour` is the time in UTC, in hours;
+- `λ` is the longitude in degrees (east positive, west negative);
+- `α` is the solar elevation angle;
+- `φ` is the latitude in degrees (north positive, south negative)
+
+**1.1** Create a project folder, for example `solar/`. Set the working directory to it, keep the permission preset on `workspace-write`, and ask DSH to run `git init`.
+
+**1.2** Create `AGENTS.md` in the project with two rules and a few conventions:
+
+- Commit after each change. Every edit is followed by a commit, so you can roll back.
+- Test before delivery. Every change must pass a test before you accept it.
+- Conventions. For example, which libraries to use and the units (degrees, UTC).
+
+**1.3** Open a new session and ask: *What project rules apply here?* The answer should mention both rules. If it does not, check the filename (`AGENTS.md`) and that the working directory is `solar/`.
+
+**1.4** Describe the calculator as clearly as possible. 
+
+**1.5** Before DSH writes any code, type `/plan` (or `/plan` followed by your goal) to enter plan mode, and ask it to write out a plan for how it will compute the declination, the hour angle, and the elevation angle. Read the plan and check. If it does not look good to you, Keep planning and give feedback before you let it write code.
+
+**1.6** Write a failing test before the implementation. For example, the solar elevation angle at `lat=0, long=0, time="2024-03-20 12:00 UTC` should be close to `90°` within a difference of `2.0°`. The tolerance is `2.0°` rather than `0.0°` because the simple formula ignores the equation of time and atmospheric refraction. Then ask DSH to write the calculator until the test passes. 
+
+**1.7** Read the code before you run it. Check these:
+
+- The solar declination. Is it computed from the day of year?
+- The hour angle. Is it computed from the longitude and the UTC time, with the correct sign?
+- Degrees or radians? `np.sin` expects radians, but the angles above are in degrees.
+- UTC or local time? The code should use UTC, not local time.
+- Longitude convention. Do `0°-360°` and `-180°-180°` give the same hour angle?
+
+**1.8** Run your calculator on these and check the answers:
+
+- Equator, equinox, at 12:00 UTC: about `90°` from the simple formula;
+- `45°N`, equinox, at 12:00 UTC: about `45°`;
+- North Pole, June solstice (any time): about `23.44°`;
+- Equator, equinox, at midnight: about `-90°`;
+- The date line: at `0°, 180°, 2024-03-20 00:00 UTC` about `89.6°`; at `12:00 UTC` about `-89.6°`.
+
+If a case is off, tell DSH what is wrong and check the code again. Do not accept a number that "looks plausible" if it fails a known case.
+
+**1.9** NOAA's [Solar Position Calculator](https://gml.noaa.gov/grad/solcalc/azel.html) returns the solar elevation for a given latitude, longitude, and time. Set the time zone to UTC, pick a few points, read the values it reports, and compare with your calculator. If they disagree by more than `2°`, investigate before you accept the result.
+
+**1.10** Open a new session and ask it to review the calculator against your specification and against the known results. Give the reviewer the specification, the test file, and the known values, not the whole chat. Do not review it in the same session that wrote it. Fix anything the review finds.
+
+**1.11** Commit the scripts with Git, following the first rule in `AGENTS.md`. Then run `git log --oneline`: if the rule was followed, there should be more than one commit. If there is only one, the rule was not followed.
+
+**1.12** Finally, let's extend the calculator to a full year. Choose a point, for example, your city, or the SUSTech campus at about `22.60°N, 114.00°E`. Use the calculator you just built to plot the solar elevation angle at that point over one year, for example at solar noon each day (about `12:24` at `114.00°E`), or at every hour and take the daily maximum.
+
+This is where the minimum viable product (MVP) idea pays off. The calculator you built from **1.4** to **1.11** is the MVP, which handles one point and one time, it is verified, and it is committed. So you do not need to rewrite it for this task. Instead, you can extend the smallest working version, loop over the times you want, call the same function, and plot the result.
+
+Please notice that part of keeping the MVP small is deciding what is in scope and what is out of scope. In scope: the solar elevation angle at one point, over a set of times in one year, computed with the simple formula given above. Out of scope: for example, atmospheric refraction, the solar azimuth, or sunrise and sunset. You want to keep them out to make the version small enough to finish and verify.
+
+Check the plot: at solar noon the elevation angle should be largest near the summer solstice and smallest near the winter solstice, and at `22.6°N` it should change by about `46°` over the year. Refer to  [this](https://gml.noaa.gov/grad/solcalc/glossary.html#solardeclination) for more. Then commit the code and the figure.
+
+***
+
+# 2. Modeling the carbon cycle with AI
+
+In this question, you will revisit [Assignment 05](https://zhu-group.github.io/ese5023/Assignment_05.html), but work the way [Section 14](https://zhu-group.github.io/ese5023/Section_14.html) and [Question 1](https://zhu-group.github.io/ese5023/Lab_14.html) taught you. Your model should run, the atmospheric CO~2~ should be close to the Mauna Loa record, and your figure should look like Figure 2 of the paper.

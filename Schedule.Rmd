@@ -24,12 +24,12 @@ Wednesday 19:00-21:50
 |11  |11/18|W.  | [Linux: Basics](https://zhu-group.github.io/ese5023/Section_11.html)                        | [Linux: Basics](https://zhu-group.github.io/ese5023/Lab_11.html)                     |                                                                        |                 |
 |12  |11/25|W.  | [Linux: Shell scripts and Taiyi jobs](https://zhu-group.github.io/ese5023/Section_12.html)  | [Shell scripts and Taiyi jobs](https://zhu-group.github.io/ese5023/Lab_12.html)      | [Assignment 5](https://zhu-group.github.io/ese5023/Assignment_05.html) | Assignment 4    |
 |13  |12/02|W.  | [AI for coding: LLMs and core concepts](https://zhu-group.github.io/ese5023/Section_13.html)| [AI for coding (I)](https://zhu-group.github.io/ese5023/Lab_13.html)                 |                                                                        |                 |
-|14  |12/09|W.  | AI for coding (II)                                                                          | AI for coding (II)                                                                   |                                                                        | Assignment 5    |
+|14  |12/09|W.  | [AI for coding (II): Using AI effectively and responsibly](https://zhu-group.github.io/ese5023/Section_14.html)  | [AI for coding (II)](https://zhu-group.github.io/ese5023/Lab_14.html)  |                                                                 | Assignment 5    |
 |15  |12/16|W.  | AI for coding (III)                                                                         | AI for coding (III); Course wrap-up                                                  |                                                                        |                 |
 |16  |12/23|W.  | Final project presentation                                                                  |[Final project](https://zhu-group.github.io/ese5023/download/Final_project_2026.pdf)  |                                                                        |                 |
 
 **Supplements:**  
 [Supplement 01: Scientific computing with `SciPy`](https://zhu-group.github.io/ese5023/Sup_01.html)  
 [Supplement 02: Parallel computing with Python](https://zhu-group.github.io/ese5023/Sup_02.html)  
-[Supplement 03: Fortran: Basics](https://zhu-group.github.io/ese5023/Sup_03.html)  
+[Supplement 03: Fortran: Basics](https://zhu-group.github.io/ese5023/Sup_03.html)  +
 [Supplement 04: Fortran: Intermediate](https://zhu-group.github.io/ese5023/Sup_04.html)  

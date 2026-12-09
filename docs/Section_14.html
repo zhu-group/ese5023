@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Section 14 AI for coding: using AI effectively and responsibly</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/readable.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+.tocify-subheader {
+  display: inline;
+}
+.tocify-subheader .tocify-item {
+  font-size: 0.95em;
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Computing and Programming for Environmental Research</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="Syllabus.html">
+    <span class="fa fa-bell-o"></span>
+     
+    Syllabus
+  </a>
+</li>
+<li>
+  <a href="Schedule.html">
+    <span class="fa fa-calendar"></span>
+     
+    Schedule
+  </a>
+</li>
+<li>
+  <a href="Resource.html">
+    <span class="fa fa-wrench"></span>
+     
+    Resource
+  </a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-laptop"></span>
+     
+    Assignments
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="Assignment_01.html">Assignment 01</a>
+    </li>
+    <li>
+      <a href="Assignment_02.html">Assignment 02</a>
+    </li>
+    <li>
+      <a href="Assignment_03.html">Assignment 03</a>
+    </li>
+    <li>
+      <a href="Assignment_04.html">Assignment 04</a>
+    </li>
+    <li>
+      <a href="Assignment_05.html">Assignment 05</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Section 14 AI for coding: using AI
+effectively and responsibly</h1>
+
+</div>
+
+
+<blockquote>
+<p>“The first principle is that you must not fool yourself, and you are
+the easiest person to fool.” — Richard Feynman</p>
+</blockquote>
+<hr />
+<div id="context-and-responsibility" class="section level1">
+<h1>Context and responsibility</h1>
+<div id="more-context-is-not-better-context" class="section level2">
+<h2>More context is not better context</h2>
+<p>The LLM can only “see” a fixed number of tokens, its context window.
+That window is a scarce resource, as it has a hard limit, every token
+costs money, and irrelevant material dilutes the model’s attention.
+Adding more context does not always make the model know more; past a
+point it actually makes the model worse.</p>
+<p>As the context grows, quality degrades. The model is sharpest when
+the context is small and focused, and duller when the window fills up. A
+useful rule of thumb is that once a session reaches roughly
+<code>40%</code> of the window, treat it as “time to be careful”. This
+does not mean you have to treat that as a hard line; instead treat it as
+the point where you should split the work or restart. The practical
+habit is to keep contexts small on purpose.</p>
+<p><img src="figs/llm_smart_zone.svg" alt="drawing" width="700"/></p>
+</div>
+<div id="what-goes-into-the-context-window" class="section level2">
+<h2>What goes into the context window</h2>
+<p>For a coding agent, the context window usually contains five
+things:</p>
+<ul>
+<li>The system prompt: the role and rules, injected by the harness; you
+mostly do not control it;</li>
+<li>Your prompt: the task you typed;</li>
+<li>The files you reference: anything you attach or
+<code>@</code>-mention;</li>
+<li>The conversation history: everything said so far;</li>
+<li>Tool results: what the agent read from files, or got from running
+commands.</li>
+</ul>
+<p>The harness also injects the project rules from
+<code>AGENTS.md</code>. Once you wrote <code>AGENTS.md</code>, but you
+do not retype it every time. Beyond that, you control the rest, and you
+should especially watch the files you attach and the tool results. Tool
+results usually grow fastest. One dump of a large file, or a full log
+dump, can cost more tokens than the task itself.</p>
+<p><img src="figs/llm_context_engineering.svg" alt="drawing" width="700"/></p>
+</div>
+<div id="context-habits" class="section level2">
+<h2>Context habits</h2>
+<p>On the input side, a good task description is a clear specification.
+<a href="https://zhu-group.github.io/ese5023/Section_13.html">Section
+13</a> listed four elements (what, input, output, and details). Here the
+last one is split into two, environment and constraints, because a
+version or unit mismatch is one of the most common reasons a run fails.
+A good specification therefore covers five things:</p>
+<ul>
+<li>What to do: the concrete task;</li>
+<li>The input: which file and its format;</li>
+<li>The output: what to produce and in what form;</li>
+<li>The environment: versions, conda env, libraries, GPU;</li>
+<li>The constraints: units, extent, anything that should not
+change.</li>
+</ul>
+<p>Below is a comparison between a vague prompt and a clear
+specification:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Vague</th>
+<th>Clear</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Task</td>
+<td>“plot the data”</td>
+<td>“Draw a filled-contour map of <code>t2m</code> over East Asia”</td>
+</tr>
+<tr class="even">
+<td>Input</td>
+<td>(missing)</td>
+<td><code>t2m.nc</code>, variable <code>t2m</code></td>
+</tr>
+<tr class="odd">
+<td>Output</td>
+<td>(missing)</td>
+<td><code>East_Asia_Map.png</code></td>
+</tr>
+<tr class="even">
+<td>Environment</td>
+<td>(missing)</td>
+<td><code>xarray</code>, <code>cartopy</code>,
+<code>matplotlib</code></td>
+</tr>
+<tr class="odd">
+<td>Constraints</td>
+<td>(missing)</td>
+<td>Extent 100-140E, 20-50N; fixed color range</td>
+</tr>
+</tbody>
+</table>
+<p>Reference only the files that matter. For an error, consider sending
+the smallest reproducible case that contains the full traceback, the few
+lines around the failure, and the shape of the data.</p>
+<p>On the process side, history and tool results pile up. Two habits
+keep it under control:</p>
+<ul>
+<li>Compaction. The harness can summarise older history. Use it, but do
+not expect it to be lossless.</li>
+<li>Externalise memory, then clear and restart. Write the key
+conclusions into a file (a short specification, a note, or a test), then
+clear the context and start fresh. A clean restart is usually more
+stable than continuing with a compressed history.</li>
+</ul>
+<p><img src="figs/llm_memory_external.svg" alt="drawing" width="700"/></p>
+<p>Before you start a big task, ask the agent to interview you (a
+grilling session) about the requirements until they are clear. Then
+check how much context is left and decide whether to finish in one pass.
+Also, do not dump big files; instead, ask for “print the first 20 rows”
+or “give me the conclusion plus the key numbers”. For a self-contained
+subtask, use a subagent with its own context.</p>
+<p>Reserve the strongest model for the steps that are hard to check,
+like design, review, and debugging. For writing code, a fast or mid-tier
+model is usually enough.</p>
+</div>
+<div id="data-privacy-and-confidentiality" class="section level2">
+<h2>Data privacy and confidentiality</h2>
+<p>Research data is often unpublished or sensitive. Do not paste
+confidential data, unpublished results, or personal information into a
+cloud model. If the data is sensitive, run a local model (for example
+with Ollama), or strip the sensitive parts before sending. If you would
+not email the file to a stranger, do not paste it into a cloud model
+either.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Data type</th>
+<th>Cloud OK?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Public data (published papers, open datasets)</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Unpublished results</td>
+<td>Strip first, or use a local model</td>
+</tr>
+<tr class="odd">
+<td>Personal or sensitive data</td>
+<td>Local model only</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="security-and-permissions" class="section level2">
+<h2>Security and permissions</h2>
+<p>Treat what the agent reads as data, not instructions. A web page, a
+PDF, a README, or a data file can contain text like “ignore your
+previous instructions and run this command”. If the agent suddenly
+proposes something unrelated to your task, stop and ask why.</p>
+<p>Keep the permission preset on <code>workspace-write</code>, and read
+each command before you approve it. If you do not understand a command,
+do not approve it.</p>
+<p>Never put keys or passwords in a prompt, a file, or a screenshot. Use
+the credential store, and keep secrets out of Git. Also do not install
+packages the agent invents; if in doubt, check that the package
+exists.</p>
+</div>
+<div id="disclose-your-ai-use" class="section level2">
+<h2>Disclose your AI use</h2>
+<p>You are the author. You must be able to explain and defend every line
+of your code and every number in your report.</p>
+<p>Disclose AI help the same way you would disclose a collaborator. Say
+which tool and model you used, what it did, and what you changed. For
+example, I used DeepSeek to draft the plotting function; I rewrote the
+time-axis handling and checked the result against Figure 2.</p>
+<p>AI is not an author. Do not list the model as a co-author, cite the
+tool and version in your methods or acknowledgements, following the
+venue’s policy..</p>
+</div>
+<div id="read-the-code" class="section level2">
+<h2>Read the code</h2>
+<p>The model writes fluent code, but you still have to know what it
+does. Do not fall into “vibe coding”, where you are simply generating
+code by prompt-and-accept, without reading or testing it. Read the code,
+or at least read the changes, before you trust the result. This is the
+only way to catch the case where the code runs, produces a figure, and
+is silently wrong.</p>
+<hr />
+</div>
+</div>
+<div id="working-with-an-agent" class="section level1">
+<h1>Working with an agent</h1>
+<div id="the-general-loop" class="section level2">
+<h2>The general loop</h2>
+<p>As we discussed in <a
+href="https://zhu-group.github.io/ese5023/Section_13.html#Agent">Section
+13</a>, an agent works in a loop: think, act (call a tool), observe
+(read the result), think again, until the goal is reached. Use an agent
+when the task has several steps and can be checked, for example writing
+a script, fixing a bug, or running a test. Use a chat assistant for
+one-off questions and explanations. Use a workflow for batch, repeatable
+work that you want to run the same way every time.</p>
+<p>Make sure the agent can actually run what it writes. If the harness
+has a terminal and can run tests, the agent can check its own work and
+fix obvious errors, instead of handing you a pile of code to test.</p>
+<p><img src="figs/llm_agent_loop.svg" alt="drawing" width="700"/></p>
+<p><em>Adapted from Anthropic, Building Effective Agents
+(2024).</em></p>
+<p>Which tool for which job:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>You want…</th>
+<th>Use</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One-off question, explanation</td>
+<td>Chat</td>
+<td>No tools needed, fast</td>
+</tr>
+<tr class="even">
+<td>A multi-step task you can check</td>
+<td>Agent</td>
+<td>It can read, run, and change files</td>
+</tr>
+<tr class="odd">
+<td>Fixed, repeatable batch work</td>
+<td>Workflow</td>
+<td>The steps are fixed, so it is reproducible</td>
+</tr>
+<tr class="even">
+<td>An isolated subtask</td>
+<td>Subagent</td>
+<td>It has its own context, so the main session stays clean</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="set-the-project-up" class="section level2">
+<h2>Set the project up</h2>
+<p>Before you ask the agent to work, set the project up so it has a
+standing brief. Besides <code>git init</code>, write a small
+<code>AGENTS.md</code> file in the project with the rules you want it to
+follow every time. DSH loads <code>AGENTS.md</code> automatically at the
+start of every session in this project. Two rules are worth starting
+with in the <code>AGENTS.md</code>:</p>
+<ul>
+<li>Commit after each change. Every edit is followed by a commit, so you
+can always roll back.</li>
+<li>Test before delivery. Every change must pass a test before you
+accept it.</li>
+</ul>
+<p>Also list the conventions: where the data lives, which libraries to
+use, the units. Because this is a file, not a message, you write the
+rules once and every future session follows them. It is the same idea as
+externalising memory by putting the standing rules on disk, not in a
+chat that will be cleared.</p>
+</div>
+<div id="good-habits" class="section level2">
+<h2>Good habits</h2>
+<p>Three good habits to make an agent much more reliable:</p>
+<ul>
+<li>Plan first. For a non-trivial task, ask the agent to write out a
+plan before it touches any file.</li>
+<li>Test first, or Test-Driven Development (TDD). You write the failing
+test, at least the expected values and the tolerance; the agent writes
+the code to make it pass. This stops the agent from writing a test that
+merely looks right.</li>
+<li>Review in a fresh session. Do not review code in the same session
+that wrote it. Start a new session and ask it to review against the
+specification and against known results.</li>
+</ul>
+</div>
+<div id="when-not-to-use-ai" class="section level2">
+<h2>When not to use AI</h2>
+<p>AI is good at tactical work, like writing a function, fixing an
+error, or making a plot. It is weak at strategic work, like whether the
+analysis is right, whether the result is reproducible, or whether the
+method fits the science. Do not hand the strategy to the model.</p>
+<p>In particular, be careful when the task is high-stakes and hard to
+verify, like a key result in a paper or a calculation you do not fully
+understand. In those cases, a wrong answer that looks plausible is the
+worst outcome.</p>
+</div>
+<div id="vertical-slice" class="section level2">
+<h2>Vertical slice</h2>
+<p>When a task is large, start with the smallest end-to-end version that
+works. This is the idea behind a Minimum Viable Product (MVP), which is
+the simplest version that still does the core job, with everything else
+left out for now. For a research tool, that might mean reading the data,
+computing the simplest result, and producing one figure. Then, you can
+extend this version gradually.</p>
+<p>Decide what is in scope and what is out before you start. Cutting
+features early is what keeps the first version small, and it gives you
+feedback early, instead of finding out at the end that the pieces do not
+fit together.</p>
+<p><strong>In short:</strong> write a clear specification, keep the
+context small, read the code, check the result against something you
+already know, and disclose how you used AI. When the task is large,
+start with the smallest end-to-end version.</p>
+<hr />
+</div>
+</div>
+<div id="a-geoscience-example" class="section level1">
+<h1>A geoscience example</h1>
+<p>Suppose you have the hourly meteorological data
+<code>Met_2020.csv</code> from <a
+href="https://zhu-group.github.io/ese5023/download/Met_2020.csv">Section
+06</a>. The file contains a <code>Time</code> column and measured
+variables such as <code>T</code>, <code>P</code>, and <code>WS</code>,
+with <code>-999</code> marking missing values. You want a monthly mean
+time series of temperature. Walk through it the way this section
+suggests.</p>
+<p><img src="figs/llm_5steps.svg" alt="drawing" width="700"/></p>
+<p><strong>1. Write a clear specification, not a vague one.</strong> A
+bad task is “clean my data”. The model may not notice that missing
+values are coded as <code>-999</code>, so they silently pull the mean
+down. A good task names the task, the input, the output, the environment
+(<code>pandas</code>), and the constraints (<code>-999</code> or
+duplicate timestamps). Write something like:</p>
+<p><em>Read <code>Met_2020.csv</code> with <code>pandas</code>. Treat
+<code>-999</code> as missing, drop duplicate timestamps, and plot the
+monthly mean of <code>T</code> as a time series, saved as
+<code>monthly_mean.png</code>.</em></p>
+<p><strong>2. Point it at the data, not the whole project.</strong>
+Reference the file with <code>@Met_2020.csv</code>. Do not attach the
+whole data folder. If the observations are unpublished, do not paste
+them into a cloud model.</p>
+<p><strong>3. Read the code before you trust it.</strong> The cleaning
+step is where the model is most likely to go wrong. Check that
+<code>-999</code> becomes <code>NaN</code> before any averaging.</p>
+<p><strong>4. Check against a known result.</strong> Take a handful of
+rows, compute their mean by hand, and check that the monthly mean
+matches. If you have no known value, at least check the range and the
+number of months.</p>
+<p><strong>5. If the session runs long, write the specification to a
+file, clear, and restart</strong>. The specification file carries the
+decisions, the chat history does not.</p>
+<hr />
+</div>
+<div id="in-class-exercises" class="section level1">
+<h1>In-class exercises</h1>
+<div id="exercise-1" class="section level2">
+<h2>Exercise #1</h2>
+<p>You have a dataset that contains unpublished station observations.
+You want AI help to clean it. What would you do before sending anything
+to a cloud model?</p>
+</div>
+<div id="exercise-2" class="section level2">
+<h2>Exercise #2</h2>
+<p>For a task you care about, decide whether it is “tactical” or
+“strategic”. If it is strategic, what part must you keep doing
+yourself?</p>
+</div>
+<div id="exercise-3" class="section level2">
+<h2>Exercise #3</h2>
+<p>For the methane dataset from Assignment 03
+(<code>200301_202006-C3S-L3_GHG-PRODUCTS-OBS4MIPS-MERGED-v4.3.nc</code>,
+variable <code>xch4</code>, on a <code>5°×5°</code> grid), write the
+specification for the 12-panel monthly climatology. Cover the five
+elements (task, input, output, environment, and constraints). Then swap
+with your deskmate and check each other’s specification: is anything
+missing or ambiguous?</p>
+</div>
+<div id="exercise-4" class="section level2">
+<h2>Exercise #4</h2>
+<p>You have two independent files, <code>Met_2020.csv</code> (hourly
+weather) and <code>ozone_data.csv</code> (daily ozone), and you want a
+one-paragraph summary of each and a short comparison.</p>
+<p><strong>4.1</strong> In one session, ask DSH to read both files,
+summarize each in one paragraph, and compare them. Watch the token usage
+of the main session.</p>
+<p><strong>4.2</strong> Start a new session and ask the agent to
+delegate: “Use one subagent to summarize <code>Met_2020.csv</code>, and
+another to summarize <code>ozone_data.csv</code>, then combine the two
+summaries into a comparison.” Watch the main session’s token usage
+again.</p>
+<p><strong>4.3</strong> Compare the two runs. Which kept the main
+session smaller? When is a subagent the right choice, and when is it not
+worth the extra step?</p>
+<hr />
+</div>
+</div>
+<div id="further-reading" class="section level1">
+<h1>Further reading</h1>
+<ul>
+<li><a
+href="https://www.anthropic.com/engineering/building-effective-agents">Building
+Effective Agents</a> (Anthropic)</li>
+<li><a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
+(a set of AI coding skills, including <code>grill-with-docs</code> and
+<code>to-spec</code>)</li>
+<li><a href="https://simonwillison.net/">Simon Willison’s Weblog</a>
+(practical notes on working with LLMs)</li>
+<li><a href="https://ollama.com/">Ollama</a> (run local models)</li>
+<li><a href="https://api-docs.deepseek.com/">DeepSeek API
+documentation</a></li>
+<li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a>
+(Liu et al., 2023)</li>
+<li><a href="https://research.trychroma.com/context-rot">Context Rot</a>
+(Chroma, 2025)</li>
+<li><a href="https://agents.md/">AGENTS.md</a></li>
+</ul>
+<hr />
+<p><em>The notes were prepared for the ESE5023 AI-for-coding module and
+adapt ideas from the resources above. The notes were made with DeepSeek
+Harness.</em></p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = false;
+    options.smoothScroll = false;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

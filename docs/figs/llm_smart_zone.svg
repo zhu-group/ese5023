@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280" font-family="Arial, Helvetica, sans-serif">
+  <text x="20" y="26" font-size="17" fill="#475569" font-weight="bold">Quality vs. Context Length</text>
+
+  <rect x="70" y="50" width="255" height="170" fill="#dcfce7" opacity="0.5"/>
+  <rect x="325" y="50" width="335" height="170" fill="#fee2e2" opacity="0.5"/>
+
+  <line x1="70" y1="50" x2="70" y2="220" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="70" y1="220" x2="660" y2="220" stroke="#64748b" stroke-width="1.5"/>
+
+  <text x="45" y="135" font-size="14" fill="#475569" transform="rotate(-90 45 135)" text-anchor="middle">Quality</text>
+  <text x="365" y="250" font-size="14" fill="#475569" text-anchor="middle">Context Length (tokens)</text>
+
+  <line x1="325" y1="50" x2="325" y2="220" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="325" y="44" font-size="12" fill="#64748b" text-anchor="middle">~40% of the Window</text>
+
+  <path d="M85 75 C 190 78, 270 95, 335 135 C 430 178, 540 200, 650 208" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+
+  <text x="140" y="100" font-size="15" fill="#15803d" font-weight="bold">Smart Zone</text>
+  <text x="470" y="100" font-size="15" fill="#b91c1c" font-weight="bold">Dumb Zone</text>
+</svg>
