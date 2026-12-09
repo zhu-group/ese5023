@@ -1,5 +1,5 @@
 ---
-title: "Section 14 AI for coding: using AI effectively and responsibly"
+title: "Section 14 AI for coding: Using AI effectively and responsibly"
 output:
   html_document:
     toc: true
@@ -93,7 +93,7 @@ You are the author. You must be able to explain and defend every line of your co
 
 Disclose AI help the same way you would disclose a collaborator. Say which tool and model you used, what it did, and what you changed. For example, I used DeepSeek to draft the plotting function; I rewrote the time-axis handling and checked the result against Figure 2.
 
-AI is not an author. Do not list the model as a co-author, cite the tool and version in your methods or acknowledgements, following the venue's policy..
+AI is not an author. Do not list the model as a co-author, cite the tool and version in your methods or acknowledgements, following the venue's policy.
 
 ## Read the code
 

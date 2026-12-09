@@ -437,8 +437,8 @@ and check. If it does not look good to you, Keep planning and give
 feedback before you let it write code.</p>
 <p><strong>1.6</strong> Write a failing test before the implementation.
 For example, the solar elevation angle at
-<code>lat=0, long=0, time="2024-03-20 12:00 UTC</code> should be close
-to <code>90°</code> within a difference of <code>2.0°</code>. The
+<code>lat=0, long=0, time="2024-03-20 12:00 UTC+00</code> should be
+close to <code>90°</code> within a difference of <code>2.0°</code>. The
 tolerance is <code>2.0°</code> rather than <code>0.0°</code> because the
 simple formula ignores the equation of time and atmospheric refraction.
 Then ask DSH to write the calculator until the test passes.</p>
@@ -455,17 +455,16 @@ angles above are in degrees.</li>
 <code>-180°-180°</code> give the same hour angle?</li>
 </ul>
 <p><strong>1.8</strong> Run your calculator on these and check the
-answers:</p>
+answers, using a tolerance of `2.0°:</p>
 <ul>
-<li>Equator, equinox, at 12:00 UTC: about <code>90°</code> from the
-simple formula;</li>
-<li><code>45°N</code>, equinox, at 12:00 UTC: about
+<li>Equator, equinox, at 12:00 UTC+00: about <code>90°</code>;</li>
+<li><code>45°N</code>, equinox, at 12:00 UTC+00: about
 <code>45°</code>;</li>
 <li>North Pole, June solstice (any time): about
 <code>23.44°</code>;</li>
 <li>Equator, equinox, at midnight: about <code>-90°</code>;</li>
-<li>The date line: at <code>0°, 180°, 2024-03-20 00:00 UTC</code> about
-<code>89.6°</code>; at <code>12:00 UTC</code> about
+<li>The date line: at <code>0°, 180°, 2024-03-20 00:00 UTC+00</code>
+about <code>89.6°</code>; at <code>12:00 UTC+00</code> about
 <code>-89.6°</code>.</li>
 </ul>
 <p>If a case is off, tell DSH what is wrong and check the code again. Do
@@ -473,10 +472,9 @@ not accept a number that “looks plausible” if it fails a known case.</p>
 <p><strong>1.9</strong> NOAA’s <a
 href="https://gml.noaa.gov/grad/solcalc/azel.html">Solar Position
 Calculator</a> returns the solar elevation for a given latitude,
-longitude, and time. Set the time zone to UTC, pick a few points, read
-the values it reports, and compare with your calculator. If they
-disagree by more than <code>2°</code>, investigate before you accept the
-result.</p>
+longitude, and time. Pick a few points, read the values it reports, and
+compare with your calculator. If they disagree by more than
+<code>2°</code>, investigate before you accept the result.</p>
 <p><strong>1.10</strong> Open a new session and ask it to review the
 calculator against your specification and against the known results.
 Give the reviewer the specification, the test file, and the known
@@ -484,14 +482,14 @@ values, not the whole chat. Do not review it in the same session that
 wrote it. Fix anything the review finds.</p>
 <p><strong>1.11</strong> Commit the scripts with Git, following the
 first rule in <code>AGENTS.md</code>. Then run
-<code>git log --oneline</code>: if the rule was followed, there should
-be more than one commit. If there is only one, the rule was not
-followed.</p>
+<code>git log --oneline</code>: if the rules in <code>AGENTS.md</code>
+were followed, there should be more than one commit. If there is only
+one, the rules were not followed.</p>
 <p><strong>1.12</strong> Finally, let’s extend the calculator to a full
 year. Choose a point, for example, your city, or the SUSTech campus at
 about <code>22.60°N, 114.00°E</code>. Use the calculator you just built
 to plot the solar elevation angle at that point over one year, for
-example at solar noon each day (about <code>12:24</code> at
+example at solar noon each day (about <code>12:24</code> local time at
 <code>114.00°E</code>), or at every hour and take the daily maximum.</p>
 <p>This is where the minimum viable product (MVP) idea pays off. The
 calculator you built from <strong>1.4</strong> to <strong>1.11</strong>
@@ -523,7 +521,7 @@ href="https://zhu-group.github.io/ese5023/Section_14.html">Section
 href="https://zhu-group.github.io/ese5023/Lab_14.html">Question 1</a>
 taught you. Your model should run, the atmospheric CO<sub>2</sub> should
 be close to the Mauna Loa record, and your figure should look like
-Figure 2 of the paper.</p>
+Figure 2 of Tomizuka (2009).</p>
 </div>
 
 
